@@ -34,6 +34,7 @@ const playfair = localFont({
   ],
   variable: "--font-playfair",
   display: "swap",
+  preload: false,
 });
 
 const inter = localFont({
@@ -61,6 +62,7 @@ const inter = localFont({
   ],
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -117,12 +119,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <head>
+      <body className="bg-[#F8F1E7] text-[#24191A] selection:bg-[#5B0F18] selection:text-[#F8F1E7] relative min-h-screen flex flex-col font-sans overflow-x-hidden w-full max-w-[100vw]">
+        <ScrollProgress />
+        <CustomCursor />
+        <Background3D />
+
+        <Navbar />
+        <main className="flex-grow relative z-10 w-full overflow-x-hidden">{children}</main>
+        <Footer />
+        <WhatsAppButton />
+
         {/* Google tag (gtag.js) */}
         <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-0PLKVFVW9L"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
@@ -132,16 +143,6 @@ export default function RootLayout({
             gtag('config', 'G-0PLKVFVW9L');
           `}
         </Script>
-      </head>
-      <body className={`${playfair.variable} ${inter.variable} bg-[#F8F1E7] text-[#24191A] selection:bg-[#5B0F18] selection:text-[#F8F1E7] relative min-h-screen flex flex-col font-sans overflow-x-hidden w-full max-w-[100vw]`}>
-        <ScrollProgress />
-        <CustomCursor />
-        <Background3D />
-        
-        <Navbar />
-        <main className="flex-grow relative z-10 w-full overflow-x-hidden">{children}</main>
-        <Footer />
-        <WhatsAppButton />
       </body>
     </html>
   );
