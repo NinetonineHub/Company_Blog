@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { COMPANY_INFO } from "@/data/company";
+import { CORE_SERVICE_LINKS } from "@/data/service-pages";
 import { ArrowUp, Instagram, Linkedin, Facebook, Youtube } from "lucide-react";
 import ObfuscatedEmail from "./ObfuscatedEmail";
 
@@ -22,7 +23,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#F8F1E7]/15">
           
           {/* Brand Col */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <Link href="/" className="inline-block">
               <img
                 src="/images/websites/9-9logo.webp"
@@ -82,7 +83,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Navigation Links */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-2 space-y-3">
             <p className="text-[12px] sm:text-[13px] lg:text-[14px] font-sans text-[#F8F1E7] tracking-widest uppercase mb-4 font-medium">
               // NAVIGATION
             </p>
@@ -125,8 +126,27 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Dedicated Services Links */}
+          <div className="md:col-span-3 space-y-3">
+            <p className="text-[12px] sm:text-[13px] lg:text-[14px] font-sans text-[#F8F1E7] tracking-widest uppercase mb-4 font-medium">
+              // SERVICES
+            </p>
+            <ul className="space-y-2.5 text-[12px] sm:text-[13px] lg:text-[14px] font-sans font-normal">
+              {CORE_SERVICE_LINKS.map((serviceLink) => (
+                <li key={serviceLink.href}>
+                  <Link
+                    href={serviceLink.href}
+                    className="text-[#F8F1E7]/80 hover:text-white transition-colors"
+                  >
+                    {serviceLink.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Location & Contact Summary */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <p className="text-[12px] sm:text-[13px] lg:text-[14px] font-sans text-[#F8F1E7] tracking-widest uppercase mb-4 font-medium">
               // UAE OPERATIONAL HQ
             </p>

@@ -523,7 +523,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Keep ads simple: one product, one offer, one clear button. Set a short window, and stop showing the ad once the offer ends, so it doesn't feel stale. If you want expert help running paid campaigns, see our [digital marketing services in Dubai](/digital-marketing-services-dubai)."
+        "text": "Keep ads simple: one product, one offer, one clear button. Set a short window, and stop showing the ad once the offer ends, so it doesn't feel stale. If you want expert help running paid campaigns, see our [digital marketing services in Dubai](/paid-ads)."
       },
       {
         "type": "h2",
@@ -911,7 +911,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "If you want help running paid campaigns, see our [digital marketing services in Dubai](/digital-marketing-services-dubai)."
+        "text": "If you want help running paid campaigns, see our [digital marketing services in Dubai](/paid-ads)."
       },
       {
         "type": "h2",
@@ -1351,7 +1351,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "If you want expert help with paid campaigns, see our [digital marketing services in Dubai](/digital-marketing-services-dubai)."
+        "text": "If you want expert help with paid campaigns, see our [digital marketing services in Dubai](/paid-ads)."
       },
       {
         "type": "h2",
@@ -1808,7 +1808,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "If you want help with paid campaigns, see our [digital marketing services in Dubai](/digital-marketing-services-dubai). You can also read how a [UAE National Day marketing](/blog/uae-national-day-marketing) plan sets up the same customer list."
+        "text": "If you want help with paid campaigns, see our [digital marketing services in Dubai](/paid-ads). You can also read how a [UAE National Day marketing](/blog/uae-national-day-marketing) plan sets up the same customer list."
       },
       {
         "type": "h2",

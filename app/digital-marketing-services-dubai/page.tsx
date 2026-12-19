@@ -59,7 +59,7 @@ const professionalServiceJsonLd = {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "09:00",
-    closes: "21:00",
+    closes: "18:00",
   },
   sameAs: [
     COMPANY_INFO.socials.instagram,
@@ -79,13 +79,13 @@ const itemListJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Social Media Management in Dubai",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#social-media",
+      url: "https://ninetoninehub.com/social-media",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "SEO Services in Dubai",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#seo",
+      url: "https://ninetoninehub.com/seo",
     },
     {
       "@type": "ListItem",
@@ -97,13 +97,13 @@ const itemListJsonLd = {
       "@type": "ListItem",
       position: 4,
       name: "Video Production & Reels",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#video-production",
+      url: "https://ninetoninehub.com/video-production",
     },
     {
       "@type": "ListItem",
       position: 5,
       name: "Website Development in Dubai",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#web-development",
+      url: "https://ninetoninehub.com/web-development",
     },
     {
       "@type": "ListItem",
@@ -115,7 +115,7 @@ const itemListJsonLd = {
       "@type": "ListItem",
       position: 7,
       name: "Paid Ads Management",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#paid-ads",
+      url: "https://ninetoninehub.com/paid-ads",
     },
     {
       "@type": "ListItem",

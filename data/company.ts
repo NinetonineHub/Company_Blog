@@ -1,13 +1,27 @@
 export const COMPANY_INFO = {
   name: "NINE TO NINE HUB",
+  brandName: "Nine to Nine Hub",
   shortName: "N2N HUB",
   tagline: "THE HUB OF DIGITAL GROWTH",
+  email: "info@ninetoninehub.com",
+  streetAddress: "Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St.",
   headquarters: "Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St., Dubai, UAE",
   address: "Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St., Dubai, UAE",
   phone: "+971 50 128 2100",
   whatsapp: "+971501282100",
   whatsappLink: "https://wa.me/971501282100",
   mapUrl: "https://maps.app.goo.gl/p4Ao3gL9KcJm4sEJA",
+  businessHours: {
+    days: "Monday – Saturday",
+    hours: "09:00 – 18:00 (GST)",
+    closedDay: "Sunday: Closed",
+    schemaSpec: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  },
   mapCoordinates: {
     lat: 25.275608286390266,
     lng: 55.328580084656615,

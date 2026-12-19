@@ -7,6 +7,21 @@ import SectionReveal from "./SectionReveal";
 import { PORTFOLIO_PROJECTS, PORTFOLIO_CATEGORIES, PortfolioProject } from "@/data/portfolio";
 import { Tag, ArrowUpRight, ArrowDown } from "lucide-react";
 
+const TAG_TO_SERVICE_HREF: Record<string, string> = {
+  "SEO": "/seo",
+  "Search Optimization": "/seo",
+  "Social Media Management": "/social-media",
+  "Content Strategy": "/social-media",
+  "Posters & Carousels": "/social-media",
+  "Content Creation": "/social-media",
+  "Instagram Automation": "/social-media",
+  "Multi-Platform Management": "/social-media",
+  "Video Production": "/video-production",
+  "Editing & Shooting": "/video-production",
+  "Website Design": "/web-development",
+  "Performance Marketing": "/paid-ads",
+};
+
 export default function PortfolioSection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [hasInteracted, setHasInteracted] = useState<boolean>(false);
@@ -149,7 +164,7 @@ export default function PortfolioSection() {
                       {project.workTags.map((tag, idx) => (
                         <Link
                           key={idx}
-                          href="/digital-marketing-services-dubai"
+                          href={TAG_TO_SERVICE_HREF[tag] || "/digital-marketing-services-dubai"}
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FCF9F5] border border-[#5B0F18]/12 text-[10px] sm:text-[11px] font-sans text-[#24191A] font-medium hover:bg-[#5B0F18]/5 hover:border-[#5B0F18]/30 transition-colors"
                         >
                           <Tag className="w-2.5 h-2.5 text-[#5B0F18]" />

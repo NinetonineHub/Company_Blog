@@ -193,7 +193,7 @@ export default function PortfolioPage() {
               <p>
                 As part of our social media management portfolio, Dubai eateries gain mouth-watering short-form reels, menu photography, and promotional campaigns. Our tailored{" "}
                 <Link
-                  href="/digital-marketing-services-dubai"
+                  href="/social-media"
                   className="text-[#5B0F18] font-semibold underline underline-offset-4 hover:text-[#430B12] transition-colors"
                 >
                   social media management and content creation
@@ -204,7 +204,7 @@ export default function PortfolioPage() {
               <p>
                 Travel and tourism brands require steady customer inquiries and international bookings. We build connected digital ecosystems for tour operators and charter services. With comprehensive{" "}
                 <Link
-                  href="/digital-marketing-services-dubai"
+                  href="/seo"
                   className="text-[#5B0F18] font-semibold underline underline-offset-4 hover:text-[#430B12] transition-colors"
                 >
                   SEO and digital marketing services

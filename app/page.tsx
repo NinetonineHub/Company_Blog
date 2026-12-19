@@ -53,12 +53,13 @@ const professionalServiceJsonLd = {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "09:00",
-    closes: "21:00",
+    closes: "18:00",
   },
   sameAs: [
-    "https://www.instagram.com/ninetoninehub/",
-    "https://www.linkedin.com/company/nine-to-nine-hub/",
-    "https://www.facebook.com/ninetoninehub",
+    "https://www.instagram.com/9to9_hub/?hl=en",
+    "https://www.linkedin.com/company/ninetonine-hub/",
+    "https://www.facebook.com/profile.php?id=61591326836698",
+    "https://youtube.com/@9to9hub?si=Rkyl7-PedmmjZJrT",
   ],
   priceRange: "$$",
 };

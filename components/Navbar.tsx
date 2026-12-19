@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
+import { CORE_SERVICE_LINKS } from "@/data/service-pages";
 
 const NAV_ITEMS = [
   { name: "HOME", path: "/" },
@@ -17,10 +18,14 @@ const NAV_ITEMS = [
   { name: "CONTACT", path: "/contact" },
 ];
 
+const SERVICE_ROUTE_PATHS = new Set<string>(CORE_SERVICE_LINKS.map((item) => item.href));
+
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const servicesDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,10 +40,32 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on pathname change
+  // Close mobile menu and services dropdown on pathname change
   useEffect(() => {
     setMobileMenuOpen(false);
+    setServicesDropdownOpen(false);
   }, [pathname]);
+
+  // Close desktop services dropdown on Escape key or outside click
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesDropdownOpen(false);
+    };
+    const handlePointerDown = (e: MouseEvent) => {
+      if (
+        servicesDropdownRef.current &&
+        !servicesDropdownRef.current.contains(e.target as Node)
+      ) {
+        setServicesDropdownOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+    };
+  }, []);
 
   // Prevent scroll when mobile menu is open
   useEffect(() => {
@@ -75,9 +102,94 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#FCF9F5]/80 border border-[#5B0F18]/12 rounded-full px-4 py-1.5 backdrop-blur-md shadow-sm">
+          <nav
+            aria-label="Main navigation"
+            className="hidden md:flex items-center gap-1 bg-[#FCF9F5]/80 border border-[#5B0F18]/12 rounded-full px-4 py-1.5 backdrop-blur-md shadow-sm"
+          >
             {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.path;
+              const isServices = item.name === "SERVICES";
+              const isActive = isServices
+                ? SERVICE_ROUTE_PATHS.has(pathname)
+                : pathname === item.path;
+
+              if (isServices) {
+                return (
+                  <div
+                    key={item.path}
+                    ref={servicesDropdownRef}
+                    className="relative flex items-center"
+                    onMouseEnter={() => setServicesDropdownOpen(true)}
+                    onMouseLeave={() => setServicesDropdownOpen(false)}
+                  >
+                    <div
+                      className={`relative flex items-center rounded-full transition-colors ${
+                        isActive ? "text-[#5B0F18] font-semibold" : "text-[#24191A] font-medium"
+                      }`}
+                    >
+                      <Link
+                        href={item.path}
+                        className="pl-4 pr-1.5 py-1.5 text-[12px] sm:text-[13px] lg:text-[14px] tracking-wide font-sans uppercase hover:text-[#5B0F18] transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setServicesDropdownOpen((prev) => !prev)}
+                        aria-expanded={servicesDropdownOpen}
+                        aria-haspopup="menu"
+                        aria-controls="desktop-services-menu"
+                        aria-label="Toggle services submenu"
+                        className="pr-3 py-1.5 text-[#5B0F18] hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5B0F18]/40 rounded-r-full"
+                      >
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            servicesDropdownOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeNavIndicator"
+                          className="absolute inset-0 bg-[#5B0F18]/10 border border-[#5B0F18]/30 rounded-full -z-10"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </div>
+
+                    {servicesDropdownOpen && (
+                      <div
+                        id="desktop-services-menu"
+                        role="menu"
+                        aria-label="Services submenu"
+                        className="absolute left-0 top-full pt-2 z-50 min-w-[250px]"
+                      >
+                        <div className="rounded-2xl bg-[#FCF9F5] border border-[#5B0F18]/18 shadow-[0_14px_40px_rgba(91,15,24,0.14)] p-2 space-y-0.5 backdrop-blur-xl">
+                          {CORE_SERVICE_LINKS.map((sub) => {
+                            const subActive = pathname === sub.href;
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                role="menuitem"
+                                onClick={() => setServicesDropdownOpen(false)}
+                                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-sans transition-colors ${
+                                  subActive
+                                    ? "bg-[#5B0F18] text-[#F8F1E7] font-semibold"
+                                    : "text-[#24191A] hover:bg-[#5B0F18]/10 hover:text-[#5B0F18] font-medium"
+                                }`}
+                              >
+                                <span>{sub.name}</span>
+                                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={item.path}
@@ -140,7 +252,10 @@ export default function Navbar() {
               </span>
               <div className="flex flex-col gap-4">
                 {NAV_ITEMS.map((item, idx) => {
-                  const isActive = pathname === item.path;
+                  const isServices = item.name === "SERVICES";
+                  const isActive = isServices
+                    ? SERVICE_ROUTE_PATHS.has(pathname)
+                    : pathname === item.path;
                   return (
                     <motion.div
                       key={item.path}
@@ -158,6 +273,25 @@ export default function Navbar() {
                         <span>{item.name}</span>
                         <span className="text-[12px] sm:text-[13px] lg:text-[14px] font-sans text-[#6F6261]">0{idx + 1}</span>
                       </Link>
+                      {isServices && (
+                        <div className="pl-4 pt-2 pb-2 flex flex-col gap-2 border-b border-[#5B0F18]/10">
+                          {CORE_SERVICE_LINKS.slice(1).map((sub) => (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className={`text-[14px] font-sans py-1 flex items-center justify-between ${
+                                pathname === sub.href
+                                  ? "text-[#5B0F18] font-semibold"
+                                  : "text-[#6F6261] hover:text-[#5B0F18]"
+                              }`}
+                            >
+                              <span>{sub.name}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </motion.div>
                   );
                 })}
