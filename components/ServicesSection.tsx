@@ -53,7 +53,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
             </span>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+            <h2 id="services-heading" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
               Our Digital Marketing <br />
               <span className="text-[#5B0F18]">
                 Services in Dubai

@@ -90,7 +90,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo Asset 9-9logo.png */}
-          <Link href="/" className="group flex items-center gap-3 z-50 shrink-0">
+          <Link href="/" aria-label="Nine to Nine Hub Home" className="group flex items-center gap-3 z-50 shrink-0">
             <img
               src="/images/websites/9-9logo.webp"
               alt="Nine to Nine Hub Logo"

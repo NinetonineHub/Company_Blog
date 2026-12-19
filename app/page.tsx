@@ -256,7 +256,7 @@ export default function HomePage() {
           <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase font-medium block mb-3">
             // SELECTED CLIENTS
           </span>
-          <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+          <h2 id="trusted-clients" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
             TRUSTED BY BUSINESSES ACROSS THE UAE
           </h2>
         </div>
@@ -397,7 +397,7 @@ export default function HomePage() {
             <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
               // WHO WE ARE
             </span>
-            <h2 className="text-[38px] sm:text-[54px] lg:text-[68px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.12] mb-8">
+            <h2 id="who-we-are" className="text-[38px] sm:text-[54px] lg:text-[68px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.12] mb-8">
               About Nine to Nine Hub: <br />
               <span className="text-[#5B0F18]">
                 We Build the Future of Digital Growth
@@ -462,7 +462,7 @@ export default function HomePage() {
             <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
               // AGENCY DIFFERENTIATORS
             </span>
-            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+            <h2 id="why-choose-us" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
               Why Choose Nine to Nine Hub?
             </h2>
             <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
@@ -503,7 +503,7 @@ export default function HomePage() {
             <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
               // OUR PROCESS
             </span>
-            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+            <h2 id="how-we-work" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
               How We Work
             </h2>
             <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
@@ -540,7 +540,7 @@ export default function HomePage() {
             <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
               // READY TO SCALE YOUR BRAND IN THE UAE?
             </span>
-            <h2 className="text-[38px] sm:text-[54px] lg:text-[68px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.12] mb-4 max-w-4xl mx-auto">
+            <h2 id="ready-to-grow" className="text-[38px] sm:text-[54px] lg:text-[68px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.12] mb-4 max-w-4xl mx-auto">
               Ready to Grow Your Brand <br />
               <span className="text-[#5B0F18]">
                 in Dubai?
@@ -580,7 +580,7 @@ export default function HomePage() {
             <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
               // ANSWERS &amp; CLARITY
             </span>
-            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+            <h2 id="home-faq" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
               Frequently asked questions
             </h2>
             <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">

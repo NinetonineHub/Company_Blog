@@ -120,12 +120,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="bg-[#F8F1E7] text-[#24191A] selection:bg-[#5B0F18] selection:text-[#F8F1E7] relative min-h-screen flex flex-col font-sans overflow-x-hidden w-full max-w-[100vw]">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-3 focus:rounded-full focus:bg-[#5B0F18] focus:text-[#F8F1E7] focus:font-sans focus:text-sm focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#5B0F18]/50"
+        >
+          Skip to main content
+        </a>
         <ScrollProgress />
         <CustomCursor />
         <Background3D />
 
         <Navbar />
-        <main className="flex-grow relative z-10 w-full overflow-x-hidden">{children}</main>
+        <main id="main" className="flex-grow relative z-10 w-full overflow-x-hidden">{children}</main>
         <Footer />
         <WhatsAppButton />
 

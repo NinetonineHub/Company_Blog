@@ -23,7 +23,7 @@ export default function Footer() {
           
           {/* Brand Col */}
           <div className="md:col-span-4 space-y-4">
-            <Link href="/" className="inline-block">
+            <Link href="/" aria-label="Nine to Nine Hub Home" className="inline-block">
               <img
                 src="/images/websites/9-9logo.webp"
                 alt="Nine to Nine Hub Logo"

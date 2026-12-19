@@ -19,7 +19,7 @@ export default function PartnershipSection() {
               <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#6F6261] uppercase font-medium block mb-3">
                 // NEW PARTNERSHIP
               </span>
-              <h2 className="text-[30px] sm:text-[40px] lg:text-[48px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15] uppercase mb-3">
+              <h2 id="ai-partnership" className="text-[30px] sm:text-[40px] lg:text-[48px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15] uppercase mb-3">
                 AI-POWERED SOLUTIONS<br />
                 <span className="text-[#5B0F18]">FOR EVERY BUSINESS.</span>
               </h2>
