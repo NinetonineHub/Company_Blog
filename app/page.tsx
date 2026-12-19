@@ -31,32 +31,107 @@ export const metadata: Metadata = {
   },
 };
 
-const professionalServiceJsonLd = {
+const OFFER_CATALOG_SERVICES = [
+  "Social media management",
+  "SEO services",
+  "Google Business Profile management",
+  "Video production and reels",
+  "Outdoor shoots",
+  "Website development",
+  "Logo and brand design",
+  "Paid ads management",
+  "Lead generation",
+] as const;
+
+const homeGraphJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: COMPANY_INFO.brandName,
-  url: COMPANY_INFO.websiteUrl,
-  logo: COMPANY_INFO.logoUrl,
-  image: COMPANY_INFO.logoUrl,
-  description:
-    "Digital marketing agency in Dubai offering SEO, social media, video production, web development & paid ads. Get a free proposal today.",
-  telephone: COMPANY_INFO.phone,
-  email: COMPANY_INFO.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: COMPANY_INFO.streetAddress,
-    addressLocality: "Dubai",
-    addressRegion: "Dubai",
-    addressCountry: "AE",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: "25.2697",
-    longitude: "55.3340",
-  },
-  openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
-  sameAs: COMPANY_INFO.sameAs,
-  priceRange: "$$",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://ninetoninehub.com/#organization",
+      name: COMPANY_INFO.brandName,
+      url: COMPANY_INFO.websiteUrl,
+      logo: COMPANY_INFO.logoUrl,
+      image: COMPANY_INFO.logoUrl,
+      description:
+        "Digital marketing agency in Dubai offering SEO, social media, video production, web development & paid ads. Get a free proposal today.",
+      telephone: COMPANY_INFO.phone,
+      email: COMPANY_INFO.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: COMPANY_INFO.streetAddress,
+        addressLocality: "Dubai",
+        addressRegion: "Dubai",
+        addressCountry: "AE",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: "25.2697",
+        longitude: "55.3340",
+      },
+      areaServed: {
+        "@type": "City",
+        name: "Dubai",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: COMPANY_INFO.phone,
+        email: COMPANY_INFO.email,
+        contactType: "customer service",
+      },
+      openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
+      sameAs: COMPANY_INFO.sameAs,
+      priceRange: "$$",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Digital Marketing Services in Dubai",
+        itemListElement: OFFER_CATALOG_SERVICES.map((serviceName) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: serviceName,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ninetoninehub.com/#website",
+      url: COMPANY_INFO.websiteUrl,
+      name: COMPANY_INFO.brandName,
+      publisher: {
+        "@id": "https://ninetoninehub.com/#organization",
+      },
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ninetoninehub.com/#webpage",
+      url: COMPANY_INFO.websiteUrl,
+      name: "Digital Marketing Agency in Dubai | Nine to Nine Hub",
+      datePublished: "2026-09-19",
+      dateModified: HOMEPAGE_LAST_UPDATED_ISO,
+      isPartOf: {
+        "@id": "https://ninetoninehub.com/#website",
+      },
+      about: {
+        "@id": "https://ninetoninehub.com/#organization",
+      },
+      publisher: {
+        "@id": "https://ninetoninehub.com/#organization",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: HOME_FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
 };
 
 const TOP_ROW_LOGOS = [
@@ -162,10 +237,10 @@ const HOW_WE_WORK_STEPS = [
 export default function HomePage() {
   return (
     <>
-      {/* ProfessionalService Structured Data (JSON-LD) */}
+      {/* Unified Homepage Structured Data (@graph JSON-LD) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeGraphJsonLd) }}
       />
 
       {/* 1. Interactive 3D Canvas Hero Section */}
