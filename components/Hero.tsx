@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { HOMEPAGE_INTRO_TEXT } from "@/data/home-content";
 
 export default function Hero() {
   return (
@@ -31,7 +32,7 @@ export default function Hero() {
         {/* SUPPORTING DESCRIPTION & CTAS */}
         <div className="max-w-2xl mx-auto flex flex-col items-center">
           <p className="text-[16px] sm:text-[18px] lg:text-[19px] text-[#6F6261] font-sans font-normal leading-relaxed mb-8 sm:mb-10 text-center">
-            Nine to Nine Hub is a digital marketing agency in Dubai, UAE. SEO, social media, video production, web development and paid ads, built around strategy and measurable results.
+            {HOMEPAGE_INTRO_TEXT}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">

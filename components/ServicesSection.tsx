@@ -5,9 +5,17 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionReveal from "./SectionReveal";
 import { SERVICES_DATA, Service } from "@/data/services";
+import {
+  HOMEPAGE_SERVICES_TABLE_ROWS,
+  HOMEPAGE_SERVICE_DEFINITIONS,
+} from "@/data/home-content";
 import { ArrowUpRight, CheckCircle, X, ExternalLink, Sparkles, Layers, Globe, ShieldCheck, Video } from "lucide-react";
 
-export default function ServicesSection() {
+interface ServicesSectionProps {
+  showHomepageSeoBlocks?: boolean;
+}
+
+export default function ServicesSection({ showHomepageSeoBlocks = false }: ServicesSectionProps) {
   const [selectedService, setSelectedService] = useState<Service | null>(null);
 
   // Close modal on Escape key
@@ -57,9 +65,69 @@ export default function ServicesSection() {
           </div>
         </SectionReveal>
 
+        {/* 9-Service Summary Table (Homepage only) */}
+        {showHomepageSeoBlocks && (
+          <div className="mb-14 w-full overflow-x-auto rounded-2xl border border-[#5B0F18]/15 bg-white shadow-[0_4px_20px_rgba(91,15,24,0.03)]">
+            <table className="w-full min-w-[600px] md:min-w-0 text-left border-collapse">
+              <thead>
+                <tr className="bg-[#F8F1E7] border-b border-[#5B0F18]/15">
+                  <th
+                    scope="col"
+                    className="px-4 py-3.5 sm:px-6 sm:py-4 font-display text-[15px] sm:text-[16px] font-semibold text-[#24191A]"
+                  >
+                    Service
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3.5 sm:px-6 sm:py-4 font-display text-[15px] sm:text-[16px] font-semibold text-[#24191A]"
+                  >
+                    What it includes
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3.5 sm:px-6 sm:py-4 font-display text-[15px] sm:text-[16px] font-semibold text-[#24191A]"
+                  >
+                    Page
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#5B0F18]/10 font-sans text-[13px] sm:text-[14px]">
+                {HOMEPAGE_SERVICES_TABLE_ROWS.map((row) => (
+                  <tr key={row.service} className="hover:bg-[#FCF9F5]/80 transition-colors">
+                    <th
+                      scope="row"
+                      className="px-4 py-3.5 sm:px-6 sm:py-4 font-display font-semibold text-[15px] sm:text-[16px] text-[#24191A] align-top"
+                    >
+                      {row.service}
+                    </th>
+                    <td className="px-4 py-3.5 sm:px-6 sm:py-4 text-[#6F6261] leading-relaxed align-top">
+                      {row.includes}
+                    </td>
+                    <td className="px-4 py-3.5 sm:px-6 sm:py-4 align-top">
+                      {row.href ? (
+                        <Link
+                          href={row.href}
+                          className="text-[#5B0F18] font-medium underline underline-offset-4 hover:text-[#430B12] transition-colors"
+                        >
+                          {row.linkLabel}
+                        </Link>
+                      ) : (
+                        <span className="text-[#6F6261]">{row.linkLabel}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
         {/* 8 Service Cards Grid (Clean Collapsed View - No Client Chips) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {SERVICES_DATA.map((service, idx) => {
+            const definitionSentence = showHomepageSeoBlocks
+              ? HOMEPAGE_SERVICE_DEFINITIONS[service.id]
+              : undefined;
             return (
               <SectionReveal key={service.id} delay={idx * 0.04}>
                 <div
@@ -81,6 +149,13 @@ export default function ServicesSection() {
                     <h3 className="text-[24px] sm:text-[28px] lg:text-[32px] font-display font-semibold text-[#24191A] mb-3 group-hover:text-[#5B0F18] transition-colors leading-[1.25]">
                       {service.title}
                     </h3>
+
+                    {/* Homepage Service Definition Sentence */}
+                    {definitionSentence && (
+                      <p className="text-[14px] sm:text-[15px] text-[#24191A] leading-relaxed font-sans font-medium mb-2.5">
+                        {definitionSentence}
+                      </p>
+                    )}
 
                     {/* Short Description */}
                     <p className="text-[15px] sm:text-[16px] text-[#6F6261] leading-relaxed font-sans font-normal">
@@ -134,6 +209,33 @@ export default function ServicesSection() {
             );
           })}
         </div>
+
+        {/* 9th Service Highlight: Outdoor Shoots (Homepage only) */}
+        {showHomepageSeoBlocks && (
+          <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-white border border-[#5B0F18]/15 shadow-[0_4px_20px_rgba(91,15,24,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-sm font-sans font-medium text-[#5B0F18]">09</span>
+                <span className="text-[10px] sm:text-[11px] font-sans px-2.5 py-0.5 rounded-md bg-[#F8F1E7] border border-[#5B0F18]/15 text-[#5B0F18] font-medium tracking-wider">
+                  ON LOCATION
+                </span>
+              </div>
+              <h3 className="text-[22px] sm:text-[26px] font-display font-semibold text-[#24191A] mb-2">
+                Outdoor Shoots
+              </h3>
+              <p className="text-[15px] sm:text-[16px] text-[#6F6261] leading-relaxed font-sans font-normal">
+                {HOMEPAGE_SERVICE_DEFINITIONS["outdoor-shoots"]}
+              </p>
+            </div>
+            <Link
+              href="/video-production"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-sans text-[12px] sm:text-[13px] font-semibold tracking-wider hover:bg-[#430B12] transition-all shrink-0 w-max"
+            >
+              <span>Explore outdoor shoots</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
 
         {/* Link below the 8 cards */}
         <div className="mt-12 sm:mt-16 text-center">

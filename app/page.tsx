@@ -8,6 +8,11 @@ import SectionReveal from "@/components/SectionReveal";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
+import { HOME_FAQS } from "@/data/home-faq";
+import {
+  HOMEPAGE_LAST_UPDATED_DISPLAY,
+  HOMEPAGE_LAST_UPDATED_ISO,
+} from "@/data/home-content";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Agency in Dubai | Nine to Nine Hub",
@@ -151,45 +156,6 @@ const HOW_WE_WORK_STEPS = [
     title: "Reporting and Improvement",
     description:
       "We track results, share them with you and refine the plan.",
-  },
-];
-
-const HOMEPAGE_FAQS = [
-  {
-    id: "what-does-nine-to-nine-hub-do",
-    question: "What does Nine to Nine Hub do?",
-    answer:
-      "Nine to Nine Hub is a digital marketing agency in Dubai. We provide SEO, social media marketing, video production, web development and paid ads.",
-  },
-  {
-    id: "where-is-nine-to-nine-hub-located",
-    question: "Where is Nine to Nine Hub located?",
-    answer:
-      "Our office is at Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St., Dubai, UAE. You can call us on +971 50 128 2100 or email info@ninetoninehub.com.",
-  },
-  {
-    id: "how-do-i-get-a-quote",
-    question: "How do I get a quote?",
-    answer:
-      "Contact us for a free proposal. We review your business, your goals and your current website, then recommend the services and the plan that fit.",
-  },
-  {
-    id: "can-i-combine-several-services",
-    question: "Can I combine several services?",
-    answer:
-      "Yes. Many projects work best when SEO, social media, video, website development and ads are planned together. Our team handles all five, so everything stays consistent.",
-  },
-  {
-    id: "can-you-improve-existing-website-rankings",
-    question: "Can you improve my existing website's Google rankings?",
-    answer:
-      "Yes. We start with a technical review of your website, fix the issues that hold it back and then build content around the searches your customers make.",
-  },
-  {
-    id: "do-you-guarantee-results",
-    question: "Do you guarantee results?",
-    answer:
-      "No. Nobody can guarantee rankings, leads or sales. We set clear goals, measure progress and report results in plain language.",
   },
 ];
 
@@ -405,8 +371,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. SECTION: WHAT WE DO (8 Official Services) */}
-      <ServicesSection />
+      {/* 3. SECTION: WHAT WE DO (Services Overview + Table) */}
+      <ServicesSection showHomepageSeoBlocks />
 
       {/* 4. SECTION: SELECTED UAE PROJECTS (9 Real Clients) */}
       <PortfolioSection />
@@ -492,38 +458,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5.75. SECTION: HOMEPAGE FAQ */}
-      <section className="relative py-28 bg-[#F8F1E7] border-t border-[#5B0F18]/12 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-          <SectionReveal className="mb-14 max-w-3xl">
-            <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
-              // ANSWERS &amp; CLARITY
-            </span>
-            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
-              Straight answers about our digital marketing agency in Dubai, our office details and how we plan client campaigns.
-            </p>
-          </SectionReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {HOMEPAGE_FAQS.map((faq, idx) => (
-              <SectionReveal key={faq.id} delay={idx * 0.05}>
-                <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#5B0F18]/12 hover:border-[#5B0F18]/35 transition-all h-full hover:shadow-soft-card">
-                  <h3 className="text-[20px] sm:text-[22px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
-                    {faq.question}
-                  </h3>
-                  <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
-                    {faq.answer}
-                  </p>
-                </div>
-              </SectionReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 6. SECTION: FINAL CTA Banner */}
       <section className="relative py-28 bg-[#FCF9F5] border-t border-[#5B0F18]/12 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10 text-center">
@@ -563,6 +497,52 @@ export default function HomePage() {
           </SectionReveal>
         </div>
       </section>
+
+      {/* 7. SECTION: HOMEPAGE FAQ (Server-rendered, above footer) */}
+      <section className="relative py-28 bg-[#FCF9F5] border-t border-[#5B0F18]/12 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+          <div className="mb-14 max-w-3xl">
+            <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
+              // ANSWERS &amp; CLARITY
+            </span>
+            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+              Frequently asked questions
+            </h2>
+            <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
+              Straight answers about our digital marketing agency in Dubai, our office details and how we plan client campaigns.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HOME_FAQS.map((faq) => (
+              <div
+                key={faq.id}
+                className="p-6 sm:p-7 rounded-2xl bg-white border border-[#5B0F18]/12 hover:border-[#5B0F18]/35 transition-all h-full hover:shadow-soft-card"
+              >
+                <h3 className="text-[20px] sm:text-[22px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
+                  {faq.question}
+                </h3>
+                <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. LAST UPDATED LINE (Immediately above footer) */}
+      <div className="bg-[#F8F1E7] border-t border-[#5B0F18]/12 py-6">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 flex justify-center sm:justify-end">
+          <p className="text-[12px] sm:text-[13px] font-sans text-[#6F6261]">
+            Last updated:{" "}
+            <time dateTime={HOMEPAGE_LAST_UPDATED_ISO} className="text-[#24191A] font-medium">
+              {HOMEPAGE_LAST_UPDATED_DISPLAY}
+            </time>{" "}
+            by Nine to Nine Hub.
+          </p>
+        </div>
+      </div>
     </>
   );
 }
