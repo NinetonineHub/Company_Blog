@@ -44,7 +44,7 @@ export const HOMEPAGE_SERVICES_TABLE_ROWS: HomepageServiceTableRow[] = [
     service: "Outdoor shoots",
     includes:
       "On-location photo and video shoots for your website, social media and ads",
-    href: "/video-production",
+    href: "/video-production#outdoor-shoots",
     linkLabel: "/video-production (outdoor shoots section)",
   },
   {
@@ -58,7 +58,8 @@ export const HOMEPAGE_SERVICES_TABLE_ROWS: HomepageServiceTableRow[] = [
     service: "Logo and brand design",
     includes:
       "Logo suites, visual identity systems, typography, colour palettes, marketing collateral",
-    linkLabel: "Logo and brand design",
+    href: "/logo-brand-design",
+    linkLabel: "/logo-brand-design",
   },
   {
     service: "Paid ads management",

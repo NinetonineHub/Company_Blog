@@ -3,7 +3,8 @@ export type ServiceSlug =
   | "social-media"
   | "video-production"
   | "web-development"
-  | "paid-ads";
+  | "paid-ads"
+  | "logo-brand-design";
 
 export interface ServiceDeliverableBlock {
   number: string;
@@ -22,6 +23,17 @@ export interface ServiceClientReference {
   industry: string;
   scope: string;
   websiteUrl?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+}
+
+export interface ServiceExtraSection {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  paragraphs: string[];
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 export interface ServiceFAQItem {
@@ -54,6 +66,7 @@ export interface ServicePageContent {
   capabilitiesHeading: string;
   capabilitiesIntro: string;
   deliverables: ServiceDeliverableBlock[];
+  extraSection?: ServiceExtraSection;
   processEyebrow: string;
   processHeading: string;
   processIntro: string;
@@ -410,6 +423,17 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
           "Final cuts are formatted specifically for Instagram Reels, YouTube and multi-platform social campaigns so creative assets integrate directly into your broader marketing plan.",
       },
     ],
+    extraSection: {
+      id: "outdoor-shoots",
+      eyebrow: "// ON-LOCATION PHOTO & VIDEO",
+      heading: "Outdoor Shoots",
+      paragraphs: [
+        "Outdoor shoots are photo and video sessions planned and filmed on location for a brand's website, social media channels and ads.",
+        "Nine to Nine Hub aligns on-location filming and visual framing with your broader content plan so the resulting photo and video assets fit seamlessly across your social feeds, website pages and ad campaigns.",
+      ],
+      ctaLabel: "Enquire About Outdoor Shoots",
+      ctaHref: "/contact",
+    },
     processEyebrow: "// STUDIO TO FEED WORKFLOW",
     processHeading: "How Our Video Production Process Works",
     processIntro:
@@ -801,6 +825,166 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     finalCtaDescription:
       "Tell us your business goals and preferred platforms, and our team will prepare a tailored paid advertising proposal.",
   },
+
+  "logo-brand-design": {
+    slug: "logo-brand-design",
+    canonicalUrl: "https://ninetoninehub.com/logo-brand-design",
+    navLabel: "Logo & Brand Design",
+    breadcrumbName: "Logo & Brand Design",
+    seoTitle: "Logo and Brand Design in Dubai | Nine to Nine Hub",
+    metaDescription:
+      "Logo and brand design in Dubai by Nine to Nine Hub: unique logo suites, brand guidelines, typography, colour palettes and marketing collateral.",
+    serviceType: "Logo Design & Brand Visual Identity",
+    eyebrow: "// VISUAL IDENTITY & BRANDING",
+    h1: "Logo and Brand Design in Dubai",
+    heroSummary:
+      "Logo and brand design creates a business's visual identity, including its logo, typography, colours and marketing materials. Nine to Nine Hub designs cohesive brand systems for companies across Dubai and the UAE so your digital channels and marketing collateral stay recognisable.",
+    primaryCtaLabel: "Request a Branding Proposal",
+    secondaryCtaLabel: "Explore Branding Deliverables",
+    secondaryCtaHref: "#service-capabilities",
+    capabilitiesEyebrow: "// BRANDING DELIVERABLES",
+    capabilitiesHeading: "Logo Suites, Brand Guidelines & Visual Identity Systems",
+    capabilitiesIntro:
+      "Every branding engagement is structured around practical, consistent visual assets your team can apply across websites, social media and marketing collateral.",
+    deliverables: [
+      {
+        number: "01",
+        title: "Unique Logo Suite Design",
+        description:
+          "Bespoke vector logo design shaped around your business positioning and designed for clear legibility across digital screens and marketing formats.",
+      },
+      {
+        number: "02",
+        title: "Brand Visual Identity Systems and Brand Guidelines",
+        description:
+          "Structured brand visual identity systems and practical brand guidelines that keep your visual presentation consistent across every customer touchpoint.",
+      },
+      {
+        number: "03",
+        title: "Typography and Colour Palettes",
+        description:
+          "Thoughtfully paired typography systems and cohesive brand colour palettes built for readability and strong visual recall.",
+      },
+      {
+        number: "04",
+        title: "Marketing Collateral and Graphic Assets",
+        description:
+          "Supporting graphic assets and branded marketing collateral prepared to align your brand identity across social posts, carousels and website layouts.",
+      },
+    ],
+    processEyebrow: "// BRANDING APPROACH",
+    processHeading: "How We Approach Logo and Brand Design",
+    processIntro:
+      "Our design process connects brand positioning with practical visual systems ready for use across websites and marketing campaigns.",
+    workflowSteps: [
+      {
+        step: "01",
+        title: "Brand Understanding",
+        description:
+          "We learn about your business, industry, audience in the UAE and where your brand identity will be applied.",
+      },
+      {
+        step: "02",
+        title: "Visual Direction",
+        description:
+          "We explore visual structure, typography pairing and colour direction suited to your market positioning.",
+      },
+      {
+        step: "03",
+        title: "Identity System Design",
+        description:
+          "We craft your logo suite, typography, colour palette and supporting graphic assets as a unified visual system.",
+      },
+      {
+        step: "04",
+        title: "Guidelines & Asset Delivery",
+        description:
+          "We organise brand guidelines and final visual assets so your team can apply them consistently across channels.",
+      },
+    ],
+    audienceEyebrow: "// BRANDING PORTFOLIO",
+    audienceHeading: "Verified Logo and Branding Projects in the UAE",
+    audienceParagraphs: [
+      "Nine to Nine Hub supports businesses across travel and tourism, construction and hospitality in building consistent visual identities alongside their digital marketing.",
+      "Our portfolio includes logo design projects for BlueMoon, Kanz Al Arab and Noor Altrhal, as well as branding and ongoing creative work for Taza Biryani.",
+    ],
+    clientReferences: [
+      {
+        name: "BlueMoon",
+        industry: "Construction",
+        scope: "Logo design, website design, social media management & content strategy",
+        websiteUrl: "https://bluemoonsteelfab.ae",
+        imageUrl: "/images/portfolio/blue.webp",
+        imageAlt: "BlueMoon logo - client of Nine to Nine Hub",
+      },
+      {
+        name: "Kanz Al Arab",
+        industry: "Construction",
+        scope: "Logo design, website design & social media handling",
+        websiteUrl: "https://kanzalarab.ae",
+        imageUrl: "/images/websites/kanzalarablogo.webp",
+        imageAlt: "Kanz Al Arab logo - client of Nine to Nine Hub",
+      },
+      {
+        name: "Noor Altrhal",
+        industry: "Travel & Tourism",
+        scope: "Brand logo design, website design & full travel digital ecosystem",
+        websiteUrl: "https://nooraltrhal.com",
+        imageUrl: "/images/websites/noorlogo.webp",
+        imageAlt: "Noor Altrhal logo - client of Nine to Nine Hub",
+      },
+      {
+        name: "Taza Biryani",
+        industry: "Restaurants",
+        scope: "Branding, social media management, content strategy, posters & carousels",
+      },
+    ],
+    faqEyebrow: "// BRANDING QUESTIONS",
+    faqHeading: "Logo and Brand Design: Frequently Asked Questions",
+    faqs: [
+      {
+        question: "What does logo and brand design include at Nine to Nine Hub?",
+        answer:
+          "Our branding scope covers unique logo suite design, brand visual identity systems and brand guidelines, typography and colour palettes, and marketing collateral and graphic assets.",
+      },
+      {
+        question: "Do you provide brand guidelines with the visual identity?",
+        answer:
+          "Yes. Brand visual identity systems and brand guidelines are part of our deliverables so your logo, typography and colours stay consistent across digital channels.",
+      },
+      {
+        question: "Can we combine logo design with website development and social media?",
+        answer:
+          "Yes. Clients such as Noor Altrhal, Kanz Al Arab and BlueMoon combined logo and visual identity work directly with custom website design and social media management.",
+      },
+      {
+        question: "How do I request a quote for logo and brand design?",
+        answer:
+          "Send us your project details through the contact page and our Dubai team will review your needs and prepare a free proposal.",
+      },
+    ],
+    relatedServices: [
+      {
+        title: "Web Development",
+        href: "/web-development",
+        description: "Launch a custom, responsive website styled seamlessly around your new visual identity.",
+      },
+      {
+        title: "Social Media Marketing",
+        href: "/social-media",
+        description: "Apply your brand typography, colours and graphic assets across posters and carousels.",
+      },
+      {
+        title: "All Services Overview",
+        href: "/digital-marketing-services-dubai",
+        description: "Compare standalone branding with full-funnel digital marketing retainers.",
+      },
+    ],
+    finalCtaEyebrow: "// SHAPE YOUR BRAND IDENTITY",
+    finalCtaHeading: "Ready to Build a Cohesive Visual Identity in Dubai?",
+    finalCtaDescription:
+      "Share your business goals with our Dubai team to request a free proposal for logo and brand design.",
+  },
 };
 
 export const CORE_SERVICE_LINKS = [
@@ -809,5 +993,6 @@ export const CORE_SERVICE_LINKS = [
   { name: "Social Media Marketing", href: "/social-media" },
   { name: "Video Production", href: "/video-production" },
   { name: "Web Development", href: "/web-development" },
+  { name: "Logo & Brand Design", href: "/logo-brand-design" },
   { name: "Paid Advertising", href: "/paid-ads" },
 ] as const;

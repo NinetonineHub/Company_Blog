@@ -206,6 +206,8 @@ export const SERVICES_DATA: Service[] = [
     number: "06",
     title: "Logo & Brand Design",
     exploreLabel: "Explore branding",
+    anchorId: "logo-brand-design",
+    href: "/logo-brand-design",
     shortDescription: "Crafting unique, memorable and professional visual identities, logos and branding collateral for modern businesses.",
     detailedDescription: "Crafting unique, memorable and professional visual identities, logos and branding collateral for modern businesses. We design brand guidelines, typography palettes, and visual design assets.",
     tag: "BRANDING",

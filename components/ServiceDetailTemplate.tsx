@@ -199,6 +199,39 @@ export default function ServiceDetailTemplate({ content }: ServiceDetailTemplate
         </div>
       </section>
 
+      {/* 2.5 OPTIONAL SUBSECTION (e.g., Outdoor Shoots on /video-production) */}
+      {content.extraSection && (
+        <section
+          id={content.extraSection.id}
+          className="relative py-16 sm:py-20 bg-white border-b border-[#5B0F18]/12 scroll-mt-24"
+        >
+          <div className="max-w-7xl mx-auto px-6 sm:px-8">
+            <SectionReveal className="max-w-4xl">
+              <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase font-medium block mb-3">
+                {content.extraSection.eyebrow}
+              </span>
+              <h2 className="text-[32px] sm:text-[42px] lg:text-[48px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15] mb-6">
+                {content.extraSection.heading}
+              </h2>
+              <div className="space-y-4 text-[15px] sm:text-[17px] text-[#6F6261] font-sans leading-relaxed mb-8">
+                {content.extraSection.paragraphs.map((paragraph, pIdx) => (
+                  <p key={pIdx}>{paragraph}</p>
+                ))}
+              </div>
+              {content.extraSection.ctaLabel && content.extraSection.ctaHref && (
+                <Link
+                  href={content.extraSection.ctaHref}
+                  className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#5B0F18] hover:bg-[#430B12] text-[#F8F1E7] font-sans text-[12px] sm:text-[13px] font-semibold tracking-wider shadow-wine transition-all"
+                >
+                  <span>{content.extraSection.ctaLabel}</span>
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </Link>
+              )}
+            </SectionReveal>
+          </div>
+        </section>
+      )}
+
       {/* 3. SERVICE WORKFLOW */}
       <section className="relative py-20 sm:py-24 bg-[#FCF9F5] border-b border-[#5B0F18]/12">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -265,17 +298,32 @@ export default function ServiceDetailTemplate({ content }: ServiceDetailTemplate
               {content.clientReferences.map((client, cIdx) => (
                 <SectionReveal key={client.name} delay={cIdx * 0.05}>
                   <div className="p-6 rounded-2xl bg-white border border-[#5B0F18]/15 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <div className="inline-flex items-center gap-2 text-[11px] font-sans uppercase tracking-wider text-[#5B0F18] font-medium mb-1">
-                        <Briefcase className="w-3.5 h-3.5" />
-                        <span>{client.industry}</span>
+                    <div className="flex items-start sm:items-center gap-4">
+                      {client.imageUrl && (
+                        <div className="w-20 h-16 sm:w-24 sm:h-20 rounded-xl bg-[#FCF9F5] border border-[#5B0F18]/12 p-2.5 flex items-center justify-center shrink-0">
+                          <img
+                            src={client.imageUrl}
+                            alt={client.imageAlt || `${client.name} logo - client of Nine to Nine Hub`}
+                            width={96}
+                            height={80}
+                            loading="lazy"
+                            decoding="async"
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <div className="inline-flex items-center gap-2 text-[11px] font-sans uppercase tracking-wider text-[#5B0F18] font-medium mb-1">
+                          <Briefcase className="w-3.5 h-3.5" />
+                          <span>{client.industry}</span>
+                        </div>
+                        <h3 className="text-[20px] sm:text-[22px] font-display font-semibold text-[#24191A] mb-1">
+                          {client.name}
+                        </h3>
+                        <p className="text-[13px] sm:text-[14px] text-[#6F6261] font-sans">
+                          {client.scope}
+                        </p>
                       </div>
-                      <h3 className="text-[20px] sm:text-[22px] font-display font-semibold text-[#24191A] mb-1">
-                        {client.name}
-                      </h3>
-                      <p className="text-[13px] sm:text-[14px] text-[#6F6261] font-sans">
-                        {client.scope}
-                      </p>
                     </div>
                     {client.websiteUrl && (
                       <a

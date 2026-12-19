@@ -99,7 +99,7 @@ const itemListJsonLd = {
       "@type": "ListItem",
       position: 6,
       name: "Logo & Brand Design",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+      url: "https://ninetoninehub.com/logo-brand-design",
     },
     {
       "@type": "ListItem",

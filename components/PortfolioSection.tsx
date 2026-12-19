@@ -19,6 +19,8 @@ const TAG_TO_SERVICE_HREF: Record<string, string> = {
   "Video Production": "/video-production",
   "Editing & Shooting": "/video-production",
   "Website Design": "/web-development",
+  "Logo Design": "/logo-brand-design",
+  "Branding": "/logo-brand-design",
   "Performance Marketing": "/paid-ads",
 };
 

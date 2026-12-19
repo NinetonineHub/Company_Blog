@@ -228,7 +228,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
               </p>
             </div>
             <Link
-              href="/video-production"
+              href="/video-production#outdoor-shoots"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-sans text-[12px] sm:text-[13px] font-semibold tracking-wider hover:bg-[#430B12] transition-all shrink-0 w-max"
             >
               <span>Explore outdoor shoots</span>
