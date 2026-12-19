@@ -5,7 +5,6 @@ import Link from "next/link";
 import { COMPANY_INFO } from "@/data/company";
 import { CORE_SERVICE_LINKS } from "@/data/service-pages";
 import { ArrowUp, Instagram, Linkedin, Facebook, Youtube } from "lucide-react";
-import ObfuscatedEmail from "./ObfuscatedEmail";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -154,10 +153,29 @@ export default function Footer() {
               {COMPANY_INFO.address}
             </p>
             <p className="text-[12px] sm:text-[13px] lg:text-[14px] text-[#F8F1E7]/80 font-sans pt-1 font-normal">
-              TEL: <span className="text-white font-medium">{COMPANY_INFO.phone}</span>
+              TEL:{" "}
+              <a
+                href={`tel:${COMPANY_INFO.whatsapp}`}
+                className="text-white font-medium hover:underline transition-colors"
+              >
+                {COMPANY_INFO.phone}
+              </a>
             </p>
             <p className="text-[12px] sm:text-[13px] lg:text-[14px] text-[#F8F1E7]/80 font-sans font-normal">
-              MAIL: <ObfuscatedEmail className="text-white font-medium hover:underline transition-colors" />
+              MAIL:{" "}
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                className="text-white font-medium hover:underline transition-colors"
+              >
+                {COMPANY_INFO.email}
+              </a>
+            </p>
+            <p className="text-[12px] sm:text-[13px] lg:text-[14px] text-[#F8F1E7]/80 font-sans font-normal leading-relaxed">
+              HOURS:{" "}
+              <span className="text-[#F8F1E7]/95 font-medium">
+                {COMPANY_INFO.businessHours.days}, {COMPANY_INFO.businessHours.hours};{" "}
+                {COMPANY_INFO.businessHours.closedDay}
+              </span>
             </p>
             <div className="pt-4">
               <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] lg:text-[12px] font-sans px-3.5 py-1.5 rounded-full bg-[#F8F1E7]/10 border border-[#F8F1E7]/20 text-[#F8F1E7] font-medium">

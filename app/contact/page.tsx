@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import ContactSection from "@/components/ContactSection";
+import { COMPANY_INFO } from "@/data/company";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ninetoninehub.com"),
@@ -45,15 +46,17 @@ export default function ContactPage() {
   const professionalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Nine to Nine Hub",
-    url: "https://ninetoninehub.com",
-    telephone: "+971 50 128 2100",
-    email: "info@ninetoninehub.com",
+    name: COMPANY_INFO.brandName,
+    url: COMPANY_INFO.websiteUrl,
+    logo: COMPANY_INFO.logoUrl,
+    image: COMPANY_INFO.logoUrl,
+    telephone: COMPANY_INFO.phone,
+    email: COMPANY_INFO.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress:
-        "Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St.",
+      streetAddress: COMPANY_INFO.streetAddress,
       addressLocality: "Dubai",
+      addressRegion: "Dubai",
       addressCountry: "AE",
     },
     geo: {
@@ -61,28 +64,9 @@ export default function ContactPage() {
       latitude: 25.275608286390266,
       longitude: 55.328580084656615,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
-    hasMap: "https://maps.app.goo.gl/p4Ao3gL9KcJm4sEJA",
-    sameAs: [
-      "https://www.instagram.com/9to9_hub/?hl=en",
-      "https://www.linkedin.com/company/ninetonine-hub/",
-      "https://www.facebook.com/profile.php?id=61591326836698",
-      "https://youtube.com/@9to9hub?si=Rkyl7-PedmmjZJrT",
-    ],
+    openingHoursSpecification: [COMPANY_INFO.businessHours.schemaSpec],
+    hasMap: COMPANY_INFO.mapUrl,
+    sameAs: COMPANY_INFO.sameAs,
   };
 
   const breadcrumbSchema = {

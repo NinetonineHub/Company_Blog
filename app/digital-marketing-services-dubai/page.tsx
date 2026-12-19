@@ -35,17 +35,17 @@ export const metadata: Metadata = {
 const professionalServiceJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Nine to Nine Hub",
+  name: COMPANY_INFO.brandName,
   url: "https://ninetoninehub.com/digital-marketing-services-dubai",
-  logo: "https://ninetoninehub.com/icon.png",
-  image: "https://ninetoninehub.com/icon.png",
+  logo: COMPANY_INFO.logoUrl,
+  image: COMPANY_INFO.logoUrl,
   description:
     "Digital marketing services in Dubai from Nine to Nine Hub: SEO, social media, video production, web development & paid ads. Get a free quote today.",
   telephone: COMPANY_INFO.phone,
-  email: "info@ninetoninehub.com",
+  email: COMPANY_INFO.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St.",
+    streetAddress: COMPANY_INFO.streetAddress,
     addressLocality: "Dubai",
     addressRegion: "Dubai",
     addressCountry: "AE",
@@ -55,18 +55,8 @@ const professionalServiceJsonLd = {
     latitude: "25.2697",
     longitude: "55.3340",
   },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    opens: "09:00",
-    closes: "18:00",
-  },
-  sameAs: [
-    COMPANY_INFO.socials.instagram,
-    COMPANY_INFO.socials.linkedin,
-    COMPANY_INFO.socials.facebook,
-    COMPANY_INFO.socials.youtube,
-  ],
+  openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
+  sameAs: COMPANY_INFO.sameAs,
   priceRange: "$$",
 };
 

@@ -304,10 +304,10 @@ export default function ContactSection() {
                         BUSINESS HOURS
                       </span>
                       <p className="text-[#24191A] font-sans text-xs sm:text-sm font-medium leading-snug">
-                        Monday – Saturday: 9:00 AM – 6:00 PM (GST)
+                        Monday–Saturday, 09:30–18:30 (GST)
                       </p>
                       <p className="text-[#6F6261] font-sans text-xs mt-0.5">
-                        Sunday: Closed (Client emergency support active)
+                        Sunday closed (Client emergency support active)
                       </p>
                     </div>
                   </div>
@@ -729,9 +729,9 @@ export default function ContactSection() {
                 When is the office open?
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#6F6261] leading-relaxed">
-                Our Dubai office is open Monday to Saturday, 9:00 AM to 6:00 PM
-                (GST), and closed on Sunday. You can also reach our team via
-                WhatsApp for timely assistance.
+                Our Dubai office is open Monday–Saturday, 09:30–18:30 (GST),
+                and closed on Sunday. You can also reach our team via WhatsApp
+                for timely assistance.
               </p>
             </div>
 

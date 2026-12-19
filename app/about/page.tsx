@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import AboutSection from "@/components/AboutSection";
 import SectionReveal from "@/components/SectionReveal";
 import HeroWireframeBackground from "@/components/HeroWireframeBackground";
+import { COMPANY_INFO } from "@/data/company";
 
 const AboutHero3DCanvas = dynamic(() => import("@/components/AboutHero3DCanvas"), {
   ssr: false,
@@ -54,14 +55,17 @@ export default function AboutPage() {
   const professionalServiceSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "Nine to Nine Hub",
-    url: "https://ninetoninehub.com",
-    telephone: "+971 50 128 2100",
+    name: COMPANY_INFO.brandName,
+    url: COMPANY_INFO.websiteUrl,
+    logo: COMPANY_INFO.logoUrl,
+    image: COMPANY_INFO.logoUrl,
+    telephone: COMPANY_INFO.phone,
+    email: COMPANY_INFO.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress:
-        "Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St.",
+      streetAddress: COMPANY_INFO.streetAddress,
       addressLocality: "Dubai",
+      addressRegion: "Dubai",
       addressCountry: "AE",
     },
     geo: {
@@ -69,12 +73,8 @@ export default function AboutPage() {
       latitude: 25.275608286390266,
       longitude: 55.328580084656615,
     },
-    sameAs: [
-      "https://www.instagram.com/9to9_hub/?hl=en",
-      "https://www.linkedin.com/company/ninetonine-hub/",
-      "https://www.facebook.com/profile.php?id=61591326836698",
-      "https://youtube.com/@9to9hub?si=Rkyl7-PedmmjZJrT",
-    ],
+    openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
+    sameAs: COMPANY_INFO.sameAs,
   };
 
   const breadcrumbSchema = {

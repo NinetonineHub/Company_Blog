@@ -29,17 +29,17 @@ export const metadata: Metadata = {
 const professionalServiceJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Nine to Nine Hub",
-  url: "https://ninetoninehub.com/",
-  logo: "https://ninetoninehub.com/icon.png",
-  image: "https://ninetoninehub.com/icon.png",
+  name: COMPANY_INFO.brandName,
+  url: COMPANY_INFO.websiteUrl,
+  logo: COMPANY_INFO.logoUrl,
+  image: COMPANY_INFO.logoUrl,
   description:
     "Digital marketing agency in Dubai offering SEO, social media, video production, web development & paid ads. Get a free proposal today.",
-  telephone: "+971 50 128 2100",
-  email: "info@ninetoninehub.com",
+  telephone: COMPANY_INFO.phone,
+  email: COMPANY_INFO.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St.",
+    streetAddress: COMPANY_INFO.streetAddress,
     addressLocality: "Dubai",
     addressRegion: "Dubai",
     addressCountry: "AE",
@@ -49,18 +49,8 @@ const professionalServiceJsonLd = {
     latitude: "25.2697",
     longitude: "55.3340",
   },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    opens: "09:00",
-    closes: "18:00",
-  },
-  sameAs: [
-    "https://www.instagram.com/9to9_hub/?hl=en",
-    "https://www.linkedin.com/company/ninetonine-hub/",
-    "https://www.facebook.com/profile.php?id=61591326836698",
-    "https://youtube.com/@9to9hub?si=Rkyl7-PedmmjZJrT",
-  ],
+  openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
+  sameAs: COMPANY_INFO.sameAs,
   priceRange: "$$",
 };
 

@@ -11,13 +11,6 @@ interface ServiceDetailTemplateProps {
 }
 
 export default function ServiceDetailTemplate({ content }: ServiceDetailTemplateProps) {
-  const sameAsUrls = [
-    COMPANY_INFO.socials.instagram,
-    COMPANY_INFO.socials.linkedin,
-    COMPANY_INFO.socials.facebook,
-    COMPANY_INFO.socials.youtube,
-  ];
-
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -32,7 +25,9 @@ export default function ServiceDetailTemplate({ content }: ServiceDetailTemplate
     provider: {
       "@type": "ProfessionalService",
       name: COMPANY_INFO.brandName,
-      url: "https://ninetoninehub.com/",
+      url: COMPANY_INFO.websiteUrl,
+      logo: COMPANY_INFO.logoUrl,
+      image: COMPANY_INFO.logoUrl,
       telephone: COMPANY_INFO.phone,
       email: COMPANY_INFO.email,
       address: {
@@ -43,7 +38,7 @@ export default function ServiceDetailTemplate({ content }: ServiceDetailTemplate
         addressCountry: "AE",
       },
       openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
-      sameAs: sameAsUrls,
+      sameAs: COMPANY_INFO.sameAs,
     },
   };
 

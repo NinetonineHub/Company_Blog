@@ -87,7 +87,7 @@ export default function JobRolePage({ params }: RolePageProps) {
       "@type": "Organization",
       name: "Nine to Nine Hub",
       sameAs: "https://ninetoninehub.com",
-      logo: "https://ninetoninehub.com/images/logo/9-9logo.webp",
+      logo: "https://ninetoninehub.com/images/websites/9-9logo.webp",
     },
     jobLocation: {
       "@type": "Place",
