@@ -60,7 +60,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
               </span>
             </h2>
             <p className="text-[#6F6261] max-w-md text-[16px] sm:text-[18px] lg:text-[19px] font-sans font-normal leading-relaxed">
-              Explore our 8 digital marketing services in Dubai, built to grow and scale UAE brands.
+              Explore our {SERVICES_DATA.length} digital marketing services in Dubai, built to grow and scale UAE brands.
             </p>
           </div>
         </SectionReveal>
@@ -122,19 +122,19 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
           </div>
         )}
 
-        {/* 8 Service Cards Grid (Clean Collapsed View - No Client Chips) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 9 Service Cards Grid (3x3 Desktop Layout) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES_DATA.map((service, idx) => {
             const definitionSentence = showHomepageSeoBlocks
               ? HOMEPAGE_SERVICE_DEFINITIONS[service.id]
               : undefined;
             return (
-              <SectionReveal key={service.id} delay={idx * 0.04}>
+              <SectionReveal key={service.id} delay={idx * 0.04} className="h-full">
                 <div
                   id={service.anchorId}
-                  className="scroll-mt-24 group relative p-6 rounded-2xl bg-white border border-[#5B0F18]/15 hover:border-[#5B0F18]/40 shadow-[0_4px_20px_rgba(91,15,24,0.03)] hover:shadow-[0_10px_30px_rgba(91,15,24,0.09)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full"
+                  className="scroll-mt-24 group relative p-6 rounded-2xl bg-white border border-[#5B0F18]/15 hover:border-[#5B0F18]/40 shadow-[0_4px_20px_rgba(91,15,24,0.03)] hover:shadow-[0_10px_30px_rgba(91,15,24,0.09)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full w-full"
                 >
-                  <div>
+                  <div className="flex flex-col flex-1">
                     {/* Top Bar: Number & Tag */}
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-lg font-sans font-medium text-[#5B0F18]">
@@ -146,7 +146,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
                     </div>
 
                     {/* Service Title */}
-                    <h3 className="text-[24px] sm:text-[28px] lg:text-[32px] font-display font-semibold text-[#24191A] mb-3 group-hover:text-[#5B0F18] transition-colors leading-[1.25]">
+                    <h3 className="text-[24px] sm:text-[26px] lg:text-[28px] xl:text-[30px] font-display font-semibold text-[#24191A] mb-3 group-hover:text-[#5B0F18] transition-colors leading-[1.2]">
                       {service.title}
                     </h3>
 
@@ -158,12 +158,12 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
                     )}
 
                     {/* Short Description */}
-                    <p className="text-[15px] sm:text-[16px] text-[#6F6261] leading-relaxed font-sans font-normal">
+                    <p className="text-[15px] sm:text-[16px] text-[#6F6261] leading-relaxed font-sans font-normal mb-5">
                       {service.shortDescription}
                     </p>
 
                     {/* Key Deliverables */}
-                    <div className="mt-4 pt-3.5 border-t border-[#5B0F18]/10">
+                    <div className="mt-auto pt-3.5 border-t border-[#5B0F18]/10">
                       <span className="text-[10px] sm:text-[11px] font-sans text-[#5B0F18] uppercase tracking-wider block mb-2 font-medium">
                         KEY DELIVERABLES:
                       </span>
@@ -210,34 +210,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
           })}
         </div>
 
-        {/* 9th Service Highlight: Outdoor Shoots (Homepage only) */}
-        {showHomepageSeoBlocks && (
-          <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-white border border-[#5B0F18]/15 shadow-[0_4px_20px_rgba(91,15,24,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-sm font-sans font-medium text-[#5B0F18]">09</span>
-                <span className="text-[10px] sm:text-[11px] font-sans px-2.5 py-0.5 rounded-md bg-[#F8F1E7] border border-[#5B0F18]/15 text-[#5B0F18] font-medium tracking-wider">
-                  ON LOCATION
-                </span>
-              </div>
-              <h3 className="text-[22px] sm:text-[26px] font-display font-semibold text-[#24191A] mb-2">
-                Outdoor Shoots
-              </h3>
-              <p className="text-[15px] sm:text-[16px] text-[#6F6261] leading-relaxed font-sans font-normal">
-                {HOMEPAGE_SERVICE_DEFINITIONS["outdoor-shoots"]}
-              </p>
-            </div>
-            <Link
-              href="/video-production#outdoor-shoots"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#5B0F18] text-[#F8F1E7] font-sans text-[12px] sm:text-[13px] font-semibold tracking-wider hover:bg-[#430B12] transition-all shrink-0 w-max"
-            >
-              <span>Explore outdoor shoots</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        )}
-
-        {/* Link below the 8 cards */}
+        {/* Link below service cards */}
         <div className="mt-12 sm:mt-16 text-center">
           <Link
             href="/portfolio"

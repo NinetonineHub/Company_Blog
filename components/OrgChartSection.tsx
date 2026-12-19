@@ -11,10 +11,11 @@ const SALES_EXECUTIVES = [
   { id: "mithun-sales", name: "MITHUN" },
 ];
 
-// All 9 Team Members in 1 Single Horizontal Row
+// All 10 Team Members in 1 Single Horizontal Row
 const TEAM_MEMBERS = [
   { id: "manosree", name: "MANOSHREE", role: "DIGITAL MARKETING EXECUTIVE" },
   { id: "varshini", name: "VARSHINI", role: "WEBPAGE DESIGNER" },
+  { id: "safana", name: "SAFANA", role: "CONTENT CREATOR" },
   { id: "yadhu", name: "YADHU", role: "SEO SPECIALIST" },
   { id: "kaviyaras", name: "KAVIYARAS", role: "VIDEO EDITOR" },
   { id: "savad", name: "SAVAD", role: "VIDEOGRAPHER" },
@@ -207,7 +208,7 @@ export default function OrgChartSection() {
             <div className="w-2 h-2 rotate-45 border-r-2 border-b-2 border-[#5B0F18] -mt-1.5" />
           </div>
 
-          {/* LEVEL 4 — TEAM (ALL 9 MEMBERS IN 1 SINGLE HORIZONTAL LINE) */}
+          {/* LEVEL 4 — TEAM (ALL 10 MEMBERS IN 1 SINGLE HORIZONTAL LINE) */}
           <div className="w-full max-w-[1400px] flex flex-col items-center">
             
             {/* SINGLE TEAM HEADER NODE */}
@@ -223,14 +224,14 @@ export default function OrgChartSection() {
               </div>
             </SectionReveal>
 
-            {/* Drop Line into single horizontal branch line connecting all 9 members */}
+            {/* Drop Line into single horizontal branch line connecting all 10 members */}
             <div className="relative w-full pt-4">
-              {/* Single Horizontal Connector Line below TEAM spanning across all 9 columns (center of 9 columns: 5.56% to 94.44%) */}
-              <div className="hidden lg:block absolute top-0 left-[5.56%] right-[5.56%] h-[2px] bg-[#5B0F18]" />
+              {/* Single Horizontal Connector Line below TEAM spanning across all 10 columns (center of 10 columns: 5% to 95%) */}
+              <div className="hidden lg:block absolute top-0 left-[5%] right-[5%] h-[2px] bg-[#5B0F18]" />
               <div className="hidden lg:block absolute top-[-4px] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#5B0F18]" />
 
-              {/* 9 Team Members Row — Single Horizontal Line with identical top/bottom alignment */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-2 sm:gap-2.5 relative z-10 w-full items-stretch">
+              {/* 10 Team Members Row — Single Horizontal Line with identical top/bottom alignment */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-2 sm:gap-2.5 relative z-10 w-full items-stretch">
                 {TEAM_MEMBERS.map((member, idx) => {
                   const isPaired = Boolean(member.name2);
                   return (

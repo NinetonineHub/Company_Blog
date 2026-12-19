@@ -5,62 +5,75 @@ import { HOMEPAGE_INTRO_TEXT } from "@/data/home-content";
 
 export default function Hero() {
   return (
-    <section className="relative bg-[#FCF9F5] pt-28 sm:pt-36 lg:pt-40 border-b border-[#5B0F18]/12 overflow-hidden flex flex-col justify-between select-none">
-      {/* Ambient Radial Wine Glow */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-[radial-gradient(circle_at_50%_50%,rgba(91,15,24,0.08)_0%,rgba(248,241,231,0)_70%)] pointer-events-none z-0" />
+    <section className="relative w-full h-screen supports-[height:100svh]:h-[100svh] bg-[#F8F1E7] border-b border-[#5B0F18]/12 overflow-hidden flex flex-col lg:justify-center select-none">
+      {/* Desktop Full-Width Cream + Wine Dubai Skyline Background (Masked cleanly into #F8F1E7) */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 bg-[url('/images/dubai-skyline-hero.webp')] bg-cover bg-right-bottom xl:bg-center mix-blend-multiply pointer-events-none z-0"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to left, black 44%, rgba(0,0,0,0.78) 60%, transparent 84%)",
+          maskImage:
+            "linear-gradient(to left, black 44%, rgba(0,0,0,0.78) 60%, transparent 84%)",
+        }}
+      />
 
-      {/* Fine Tech Grid Overlay Texture */}
-      <div className="absolute inset-0 bg-tech-grid opacity-25 pointer-events-none z-0" />
+      {/* Hero Content Container */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10 w-full pt-24 pb-3 sm:pt-28 sm:pb-4 lg:py-16 shrink-0">
+        <div className="max-w-xl xl:max-w-2xl flex flex-col items-start text-left">
+          {/* EYEBROW BADGE */}
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#F8F1E7] border border-[#5B0F18]/35 text-[#5B0F18] font-sans text-[10px] sm:text-[11px] lg:text-[12px] font-medium tracking-widest uppercase mb-4 sm:mb-6">
+            <span>// DIGITAL MARKETING AGENCY IN DUBAI</span>
+          </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10 w-full py-12 sm:py-16 lg:py-20 flex flex-col items-center text-center">
-        {/* TOP: EYEBROW BADGE */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#5B0F18]/18 text-[#5B0F18] font-sans text-[10px] sm:text-[11px] lg:text-[12px] font-medium tracking-widest uppercase shadow-xs mb-6 sm:mb-8">
-          <span className="w-2 h-2 rounded-full bg-[#5B0F18] animate-pulse" />
-          <span>// DIGITAL MARKETING AGENCY IN DUBAI</span>
-        </div>
-
-        {/* MAIN HEADING */}
-        <div className="w-full max-w-5xl mx-auto mb-6 sm:mb-8">
-          <h1 className="text-[40px] sm:text-[58px] lg:text-[76px] xl:text-[80px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.08] text-center uppercase">
+          {/* MAIN EDITORIAL HEADING */}
+          <h1 className="text-[32px] sm:text-[44px] md:text-[48px] lg:text-[58px] xl:text-[64px] font-display font-bold text-[#5B0F18] tracking-tight leading-[1.06]">
             Digital Marketing Agency in Dubai
           </h1>
-          <p className="mt-2 sm:mt-3 text-[28px] sm:text-[42px] lg:text-[54px] xl:text-[60px] font-display font-semibold text-[#5B0F18] tracking-tight leading-[1.12] text-center uppercase">
+          <p className="mt-3 sm:mt-4 text-[21px] sm:text-[26px] md:text-[28px] lg:text-[34px] xl:text-[38px] font-display font-medium text-[#5B0F18] tracking-tight leading-[1.15]">
             We Engineer Digital Growth
           </p>
-        </div>
 
-        {/* SUPPORTING DESCRIPTION & CTAS */}
-        <div className="max-w-2xl mx-auto flex flex-col items-center">
-          <p className="text-[16px] sm:text-[18px] lg:text-[19px] text-[#6F6261] font-sans font-normal leading-relaxed mb-8 sm:mb-10 text-center">
+          {/* SUPPORTING DESCRIPTION */}
+          <p className="mt-3 sm:mt-5 mb-5 sm:mb-7 max-w-lg text-[14px] sm:text-[15px] lg:text-[17px] text-[#24191A] font-sans font-normal leading-relaxed">
             {HOMEPAGE_INTRO_TEXT}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          {/* TWO PROMINENT CTA BUTTONS */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               href="/contact"
-              className="group relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#5B0F18] hover:bg-[#430B12] text-[#F8F1E7] font-sans text-[12px] sm:text-[13px] lg:text-[14px] font-semibold tracking-wider shadow-wine transition-all transform hover:-translate-y-0.5"
+              className="group relative inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-[#5B0F18] hover:bg-[#430B12] text-[#F8F1E7] font-sans text-[12px] sm:text-[13px] lg:text-[14px] font-semibold tracking-wider shadow-wine transition-all transform hover:-translate-y-0.5"
             >
               <span>Get a Free Proposal</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
 
             <Link
               href="/digital-marketing-services-dubai"
-              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-white border border-[#5B0F18]/30 text-[#5B0F18] hover:bg-[#5B0F18] hover:text-[#F8F1E7] font-sans text-[12px] sm:text-[13px] lg:text-[14px] font-semibold tracking-wider transition-all shadow-xs"
+              className="inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full bg-[#F8F1E7] hover:bg-white border border-[#5B0F18]/45 hover:border-[#5B0F18] text-[#5B0F18] font-sans text-[12px] sm:text-[13px] lg:text-[14px] font-semibold tracking-wider transition-all"
             >
               <span>Explore Our Services</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* SOFT INTENTIONAL VISUAL TRANSITION ELEMENT */}
-      <div className="w-full flex items-center justify-center py-6 border-t border-[#5B0F18]/12 bg-[#FCF9F5] relative z-10">
-        <div className="flex items-center gap-3 text-[10px] sm:text-[11px] lg:text-[12px] font-sans font-medium text-[#6F6261] tracking-widest uppercase">
-          <span className="w-6 h-[1px] bg-[#5B0F18]" />
-          <span>NINE TO NINE HUB // UAE</span>
-          <span className="w-6 h-[1px] bg-[#5B0F18]" />
-        </div>
+      {/* Mobile & Tablet Stacked Skyline Area Below Content (Seamless Top Edge, Clear Burj Khalifa) */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden relative flex-1 w-full min-h-[160px] pointer-events-none"
+      >
+        <div
+          className="absolute inset-0 bg-[url('/images/dubai-skyline-hero.webp')] bg-cover bg-[76%_bottom] sm:bg-[78%_bottom] mix-blend-multiply"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to top, black 58%, rgba(0,0,0,0.85) 80%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to top, black 58%, rgba(0,0,0,0.85) 80%, transparent 100%)",
+          }}
+        />
       </div>
     </section>
   );

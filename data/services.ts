@@ -278,5 +278,22 @@ export const SERVICES_DATA: Service[] = [
     clients: [
       { name: "DocView", scope: ["Lead Generation"] }
     ]
+  },
+  {
+    id: "outdoor-shoots",
+    number: "09",
+    title: "Outdoor Shoot",
+    exploreLabel: "Explore outdoor shoots",
+    href: "/video-production#outdoor-shoots",
+    shortDescription: "Nine to Nine Hub aligns on-location filming and visual framing with your broader content plan across social feeds, website pages and ads.",
+    detailedDescription: "Outdoor shoots are photo and video sessions planned and filmed on location for a brand's website, social media channels and ads.",
+    tag: "ON LOCATION",
+    accentColor: "#5B0F18",
+    deliverables: [
+      "On-Location Photo & Video Sessions",
+      "Visual Framing for Websites & Social Feeds",
+      "On-Location Filming for Ad Campaigns",
+      "Aligned with Broader Content Strategy"
+    ]
   }
 ];
