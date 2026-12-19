@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     title: "Nine to Nine Hub | The Hub of Digital Growth",
     description:
       "A visionary UAE digital agency crafting high-performance marketing, creative experiences and technology solutions that help brands grow, connect and convert.",
-    url: "https://ninetoninehub.com",
+    url: "https://ninetoninehub.com/",
     siteName: "Nine to Nine Hub",
     locale: "en_US",
     type: "website",

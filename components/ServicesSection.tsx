@@ -63,7 +63,8 @@ export default function ServicesSection() {
             return (
               <SectionReveal key={service.id} delay={idx * 0.04}>
                 <div
-                  className="group relative p-6 rounded-2xl bg-white border border-[#5B0F18]/15 hover:border-[#5B0F18]/40 shadow-[0_4px_20px_rgba(91,15,24,0.03)] hover:shadow-[0_10px_30px_rgba(91,15,24,0.09)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full"
+                  id={service.anchorId}
+                  className="scroll-mt-24 group relative p-6 rounded-2xl bg-white border border-[#5B0F18]/15 hover:border-[#5B0F18]/40 shadow-[0_4px_20px_rgba(91,15,24,0.03)] hover:shadow-[0_10px_30px_rgba(91,15,24,0.09)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full"
                 >
                   <div>
                     {/* Top Bar: Number & Tag */}
@@ -121,7 +122,7 @@ export default function ServicesSection() {
                   {/* Premium Wine Explore CTA Button */}
                   <div className="mt-5 pt-4 border-t border-[#5B0F18]/10 flex flex-col gap-2">
                     <Link
-                      href="/contact"
+                      href={service.href || "/contact"}
                       className="w-full py-3 px-4 rounded-xl bg-[#5B0F18] text-[#F8F1E7] border border-[#5B0F18] font-sans text-[12px] sm:text-[13px] lg:text-[14px] font-semibold tracking-wider hover:bg-[#430B12] hover:shadow-[0_4px_16px_rgba(91,15,24,0.35)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 group/btn"
                     >
                       <span>{service.exploreLabel || `Explore ${service.title}`}</span>

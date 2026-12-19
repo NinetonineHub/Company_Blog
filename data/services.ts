@@ -17,6 +17,8 @@ export interface Service {
   tag: string;
   accentColor: string;
   exploreLabel?: string;
+  anchorId?: string;
+  href?: string;
   clients?: ClientWork[];
   websitesCompleted?: ClientWork[];
   logoShowcase?: ClientWork[];
@@ -28,6 +30,8 @@ export const SERVICES_DATA: Service[] = [
     number: "01",
     title: "Social Media Management in Dubai",
     exploreLabel: "Explore social media management",
+    anchorId: "social-media",
+    href: "/digital-marketing-services-dubai#social-media",
     shortDescription: "End-to-end content creation, strategic scheduling, community engagement, content strategy, posters and carousels across GCC social platforms.",
     detailedDescription: "End-to-end content creation, strategic post scheduling, community engagement, content strategy, custom posters, carousels, and brand management tailored for UAE and GCC audiences. We curate visual brand feeds, maintain daily community engagement, and optimize brand authority.",
     tag: "SOCIAL & BRAND",
@@ -56,8 +60,10 @@ export const SERVICES_DATA: Service[] = [
   {
     id: "seo-search-engine-optimization",
     number: "02",
-    title: "SEO Services in UAE",
+    title: "SEO Services in Dubai",
     exploreLabel: "Explore SEO services",
+    anchorId: "seo",
+    href: "/digital-marketing-services-dubai#seo",
     shortDescription: "Comprehensive website optimization strategies to rank higher on Google search results and drive consistent organic traffic.",
     detailedDescription: "Comprehensive website optimization strategies to rank higher on Google search results and drive consistent organic traffic. We analyze search intent, resolve technical crawling blockers, optimize on-page structure, and improve overall search engine visibility.",
     tag: "ORGANIC SEARCH",
@@ -97,6 +103,8 @@ export const SERVICES_DATA: Service[] = [
     number: "04",
     title: "Video Production & Reels",
     exploreLabel: "Explore video production",
+    anchorId: "video-production",
+    href: "/digital-marketing-services-dubai#video-production",
     shortDescription: "High-quality video production, creative scripting, professional editing and targeted promotion tailored for Reels, YouTube and brand campaigns.",
     detailedDescription: "High-quality video production, creative scripting, professional editing and targeted promotion tailored for Reels, YouTube and brand campaigns across multi-platform video channels.",
     tag: "VIDEO & REELS",
@@ -147,6 +155,8 @@ export const SERVICES_DATA: Service[] = [
     number: "05",
     title: "Website Development in Dubai",
     exploreLabel: "Explore web development",
+    anchorId: "web-development",
+    href: "/digital-marketing-services-dubai#web-development",
     shortDescription: "Custom, responsive, mobile-friendly and high-converting website design and development built specifically for business goals.",
     detailedDescription: "Custom, responsive, mobile-friendly and high-converting website design and development built specifically for business goals. We engineer modern, fast web platforms tailored for seamless user navigation and business conversion.",
     tag: "WEB CREATION",
@@ -232,6 +242,8 @@ export const SERVICES_DATA: Service[] = [
     number: "07",
     title: "Paid Ads Management",
     exploreLabel: "Explore paid ads",
+    anchorId: "paid-ads",
+    href: "/digital-marketing-services-dubai#paid-ads",
     shortDescription: "Paid campaign setup and optimization across Google, Meta (Instagram/Facebook) and TikTok.",
     detailedDescription: "Paid campaign setup and optimization across Google, Meta (Instagram/Facebook) and TikTok to drive targeted user acquisition and ROI growth.",
     tag: "PAID ADS",

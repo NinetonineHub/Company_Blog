@@ -21,9 +21,11 @@ export default function Hero() {
         {/* MAIN HEADING */}
         <div className="w-full max-w-5xl mx-auto mb-6 sm:mb-8">
           <h1 className="text-[40px] sm:text-[58px] lg:text-[76px] xl:text-[80px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.08] text-center uppercase">
-            Digital Marketing Agency in Dubai: <br />
-            <span className="text-[#5B0F18]">We Engineer Digital Growth</span>
+            Digital Marketing Agency in Dubai
           </h1>
+          <p className="mt-2 sm:mt-3 text-[28px] sm:text-[42px] lg:text-[54px] xl:text-[60px] font-display font-semibold text-[#5B0F18] tracking-tight leading-[1.12] text-center uppercase">
+            We Engineer Digital Growth
+          </p>
         </div>
 
         {/* SUPPORTING DESCRIPTION & CTAS */}

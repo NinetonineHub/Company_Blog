@@ -79,13 +79,13 @@ const itemListJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Social Media Management in Dubai",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+      url: "https://ninetoninehub.com/digital-marketing-services-dubai#social-media",
     },
     {
       "@type": "ListItem",
       position: 2,
-      name: "SEO Services in UAE",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+      name: "SEO Services in Dubai",
+      url: "https://ninetoninehub.com/digital-marketing-services-dubai#seo",
     },
     {
       "@type": "ListItem",
@@ -97,13 +97,13 @@ const itemListJsonLd = {
       "@type": "ListItem",
       position: 4,
       name: "Video Production & Reels",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+      url: "https://ninetoninehub.com/digital-marketing-services-dubai#video-production",
     },
     {
       "@type": "ListItem",
       position: 5,
       name: "Website Development in Dubai",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+      url: "https://ninetoninehub.com/digital-marketing-services-dubai#web-development",
     },
     {
       "@type": "ListItem",
@@ -115,7 +115,7 @@ const itemListJsonLd = {
       "@type": "ListItem",
       position: 7,
       name: "Paid Ads Management",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+      url: "https://ninetoninehub.com/digital-marketing-services-dubai#paid-ads",
     },
     {
       "@type": "ListItem",

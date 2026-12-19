@@ -9,6 +9,7 @@ import { Tag, ArrowUpRight, ArrowDown } from "lucide-react";
 
 export default function PortfolioSection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
 
   const filteredProjects =
     selectedCategory === "ALL"
@@ -56,7 +57,10 @@ export default function PortfolioSection() {
               return (
                 <button
                   key={cat}
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => {
+                    setHasInteracted(true);
+                    setSelectedCategory(cat);
+                  }}
                   className={`relative px-4 py-2 rounded-xl text-[12px] sm:text-[13px] lg:text-[14px] font-sans font-medium tracking-wider transition-all duration-300 ${
                     isActive ? "text-[#F8F1E7] font-semibold" : "text-[#24191A] hover:text-[#5B0F18]"
                   }`}
@@ -77,12 +81,12 @@ export default function PortfolioSection() {
 
         {/* 3-Column Responsive Portfolio Grid */}
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence>
+          <AnimatePresence initial={false}>
             {filteredProjects.map((project: PortfolioProject) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={hasInteracted ? { opacity: 0, scale: 0.96 } : false}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.4 }}

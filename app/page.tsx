@@ -96,34 +96,109 @@ const ALL_CLIENT_LOGOS = [
 
 const WHY_US_ITEMS = [
   {
-    id: "vision",
+    id: "one-team",
     number: "01",
-    title: "VISION",
-    description: "We anticipate digital trends and consumer behaviors in the GCC market, crafting brand narratives that transcend market noise.",
+    title: "One Team for Every Channel",
+    description:
+      "SEO, social media, video, website development and paid ads are planned together instead of by separate suppliers.",
+  },
+  {
+    id: "dubai-market",
+    number: "02",
+    title: "Built for the Dubai Market",
+    description:
+      "We plan campaigns around the audiences you want to reach in Dubai and the wider UAE.",
+  },
+  {
+    id: "clear-reporting",
+    number: "03",
+    title: "Clear Reporting",
+    description:
+      "You see what we did, what changed and what we plan to do next, explained in plain language.",
+  },
+  {
+    id: "honest-goals",
+    number: "04",
+    title: "Honest Goals",
+    description:
+      "We do not promise overnight rankings. We set realistic targets, measure progress and show you the results.",
+  },
+  {
+    id: "free-proposal",
+    number: "05",
+    title: "A Free Proposal",
+    description:
+      "It costs nothing to find out how we would approach your project.",
+  },
+];
+
+const HOW_WE_WORK_STEPS = [
+  {
+    id: "discovery",
+    number: "01",
+    title: "Discovery",
+    description:
+      "We learn about your business, your customers and your goals, and review your current website and marketing.",
   },
   {
     id: "strategy",
     number: "02",
-    title: "STRATEGY",
-    description: "Every campaign and conversion path is built on analytics, market data and targeted user journeys.",
+    title: "Strategy",
+    description:
+      "We recommend the channels and priorities that fit your goals and your budget.",
   },
   {
-    id: "creativity",
+    id: "delivery",
     number: "03",
-    title: "CREATIVITY",
-    description: "From short-form commercial reels to high-end digital identity design, we engineer visual assets that demand attention.",
+    title: "Delivery",
+    description:
+      "We build, create and launch, and keep you updated at every step.",
   },
   {
-    id: "technology",
+    id: "reporting-and-improvement",
     number: "04",
-    title: "TECHNOLOGY",
-    description: "Deploying high-speed web apps, custom headless architectures, and seamlessly integrated digital growth stacks.",
+    title: "Reporting and Improvement",
+    description:
+      "We track results, share them with you and refine the plan.",
+  },
+];
+
+const HOMEPAGE_FAQS = [
+  {
+    id: "what-does-nine-to-nine-hub-do",
+    question: "What does Nine to Nine Hub do?",
+    answer:
+      "Nine to Nine Hub is a digital marketing agency in Dubai. We provide SEO, social media marketing, video production, web development and paid ads.",
   },
   {
-    id: "eyakkar",
-    number: "05",
-    title: "EYAKKAR",
-    description: "Our partner for AI-powered ERP, POS, automation, forms and PDF tools, backed by our digital marketing services.",
+    id: "where-is-nine-to-nine-hub-located",
+    question: "Where is Nine to Nine Hub located?",
+    answer:
+      "Our office is at Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St., Dubai, UAE. You can call us on +971 50 128 2100 or email info@ninetoninehub.com.",
+  },
+  {
+    id: "how-do-i-get-a-quote",
+    question: "How do I get a quote?",
+    answer:
+      "Contact us for a free proposal. We review your business, your goals and your current website, then recommend the services and the plan that fit.",
+  },
+  {
+    id: "can-i-combine-several-services",
+    question: "Can I combine several services?",
+    answer:
+      "Yes. Many projects work best when SEO, social media, video, website development and ads are planned together. Our team handles all five, so everything stays consistent.",
+  },
+  {
+    id: "can-you-improve-existing-website-rankings",
+    question: "Can you improve my existing website's Google rankings?",
+    answer:
+      "Yes. We start with a technical review of your website, fix the issues that hold it back and then build content around the searches your customers make.",
+  },
+  {
+    id: "do-you-guarantee-results",
+    question: "Do you guarantee results?",
+    answer:
+      "No. Nobody can guarantee rankings, leads or sales. We set clear goals, measure progress and report results in plain language.",
   },
 ];
 
@@ -359,7 +434,7 @@ export default function HomePage() {
               Why Choose Nine to Nine Hub?
             </h2>
             <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
-              We replace vanity metrics with real client revenue growth, high organic search rankings, and cinematic visual dominance.
+              Strategy, creative media, web technology and plain-language reporting brought together under one Dubai team.
             </p>
           </SectionReveal>
 
@@ -375,13 +450,82 @@ export default function HomePage() {
                     <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans text-[#5B0F18] font-medium block mb-3 uppercase">
                       // {item.number}
                     </span>
-                    <h3 className="text-[20px] sm:text-[22px] xl:text-[26px] font-display font-semibold text-[#24191A] mb-2 leading-snug">
+                    <h3 className="text-[20px] sm:text-[22px] xl:text-[24px] font-display font-semibold text-[#24191A] mb-2 leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-[13px] sm:text-[14px] xl:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
                       {item.description}
                     </p>
                   </div>
+                </div>
+              </SectionReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5.5. SECTION: HOW WE WORK */}
+      <section className="relative py-28 bg-[#FCF9F5] border-t border-[#5B0F18]/12 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+          <SectionReveal className="mb-16 max-w-3xl">
+            <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
+              // OUR PROCESS
+            </span>
+            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+              How We Work
+            </h2>
+            <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
+              A clear four-step workflow designed to keep strategy, production and reporting aligned with your business goals.
+            </p>
+          </SectionReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {HOW_WE_WORK_STEPS.map((step, idx) => (
+              <SectionReveal key={step.id} delay={idx * 0.08}>
+                <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#5B0F18]/12 hover:border-[#5B0F18]/40 transition-all h-full flex flex-col justify-between hover:shadow-soft-card">
+                  <div>
+                    <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans text-[#5B0F18] font-medium block mb-3 uppercase tracking-wider">
+                      // STEP {step.number}
+                    </span>
+                    <h3 className="text-[22px] sm:text-[24px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
+                      {step.title}
+                    </h3>
+                    <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              </SectionReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5.75. SECTION: HOMEPAGE FAQ */}
+      <section className="relative py-28 bg-[#F8F1E7] border-t border-[#5B0F18]/12 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+          <SectionReveal className="mb-14 max-w-3xl">
+            <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
+              // ANSWERS &amp; CLARITY
+            </span>
+            <h2 className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
+              Straight answers about our digital marketing agency in Dubai, our office details and how we plan client campaigns.
+            </p>
+          </SectionReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HOMEPAGE_FAQS.map((faq, idx) => (
+              <SectionReveal key={faq.id} delay={idx * 0.05}>
+                <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#5B0F18]/12 hover:border-[#5B0F18]/35 transition-all h-full hover:shadow-soft-card">
+                  <h3 className="text-[20px] sm:text-[22px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
+                    {faq.question}
+                  </h3>
+                  <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
+                    {faq.answer}
+                  </p>
                 </div>
               </SectionReveal>
             ))}
