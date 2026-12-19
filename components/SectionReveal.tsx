@@ -19,15 +19,15 @@ export default function SectionReveal({
   const getInitial = () => {
     switch (direction) {
       case "up":
-        return { opacity: 0, y: 30 };
+        return { opacity: 1, y: 24 };
       case "down":
-        return { opacity: 0, y: -30 };
+        return { opacity: 1, y: -24 };
       case "left":
-        return { opacity: 0, x: 30 };
+        return { opacity: 1, x: 24 };
       case "right":
-        return { opacity: 0, x: -30 };
+        return { opacity: 1, x: -24 };
       case "none":
-        return { opacity: 0 };
+        return { opacity: 1 };
     }
   };
 
@@ -35,7 +35,7 @@ export default function SectionReveal({
     <motion.div
       initial={getInitial()}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "0px" }}
       transition={{
         duration: 0.7,
         delay,
