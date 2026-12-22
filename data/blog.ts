@@ -95,7 +95,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "White Friday UAE shoppers are ready to spend, and small businesses can win their attention with one clear offer and early planning. Big brands will spend heavily on White Friday UAE campaigns, but you can compete by moving faster and talking to your own customers directly. This plan starts on 11 November, covers the 17 days to White Friday, and is built for a team of one to five people. It comes from Nine to Nine Hub, and you can see how we work on our [digital marketing services in Dubai](/digital-marketing-services-dubai) page."
+        "text": "White Friday UAE shoppers are ready to spend, and small businesses can win their attention with one clear offer and early planning. Big brands will spend heavily on White Friday UAE campaigns, but you can compete by moving faster and talking to your own customers directly. This plan starts on 11 November, covers the 17 days to White Friday, and is built for a team of one to five people. It comes from Nine To Nine Hub, and you can see how we work on our [digital marketing services in Dubai](/digital-marketing-services-dubai) page."
       },
       {
         "type": "h2",
@@ -198,7 +198,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Start with a small daily budget and raise it on what works. Aim first at warm audiences such as website visitors and customer lists, then broaden. Local services can use Google Search ads on service-plus-area phrases. Test two or three creatives and expect costs to climb in the final week, so spending early is usually cheaper. You can see examples of our campaigns in the Nine to Nine Hub [portfolio](/portfolio)."
+        "text": "Start with a small daily budget and raise it on what works. Aim first at warm audiences such as website visitors and customer lists, then broaden. Local services can use Google Search ads on service-plus-area phrases. Test two or three creatives and expect costs to climb in the final week, so spending early is usually cheaper. You can see examples of our campaigns in the Nine To Nine Hub [portfolio](/portfolio)."
       },
       {
         "type": "h2",
@@ -295,7 +295,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Need help with your White Friday UAE campaign? Contact [Nine to Nine Hub](/) for a plan built around your offer and budget."
+        "text": "Need help with your White Friday UAE campaign? Contact [Nine To Nine Hub](/) for a plan built around your offer and budget."
       },
       {
         "type": "paragraph",
@@ -401,7 +401,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Need a team to plan this for you? Nine to Nine Hub is a [digital marketing agency in Dubai](/) that handles social media, SEO, paid ads and video for UAE brands."
+        "text": "Need a team to plan this for you? Nine To Nine Hub is a [digital marketing agency in Dubai](/) that handles social media, SEO, paid ads and video for UAE brands."
       },
       {
         "type": "h2",
@@ -688,7 +688,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Your Cyber Monday marketing UAE plan sets you up for the next date on the calendar, UAE National Day on 2 to 3 December. If you would like help setting up campaigns like these, [contact the Nine to Nine Hub team](/contact) for a free proposal."
+        "text": "Your Cyber Monday marketing UAE plan sets you up for the next date on the calendar, UAE National Day on 2 to 3 December. If you would like help setting up campaigns like these, [contact the Nine To Nine Hub team](/contact) for a free proposal."
       }
     ]
   },
@@ -812,7 +812,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Need a team to plan this for you? Nine to Nine Hub is a [digital marketing agency in Dubai](/) that handles social media, SEO, paid ads and video for UAE brands."
+        "text": "Need a team to plan this for you? Nine To Nine Hub is a [digital marketing agency in Dubai](/) that handles social media, SEO, paid ads and video for UAE brands."
       },
       {
         "type": "h2",
@@ -1132,7 +1132,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Your UAE National Day marketing plan sets up the start of festival shopping season: follow it with our [DSF Marketing Dubai guide](/blog/dsf-marketing-dubai) kicking off right after the holiday. Pick two or three of these National Day marketing ideas for the UAE, set your dates, and start your teaser before 2 December. If you would like help setting up campaigns like these, [contact the Nine to Nine Hub team](/contact) for a free proposal."
+        "text": "Your UAE National Day marketing plan sets up the start of festival shopping season: follow it with our [DSF Marketing Dubai guide](/blog/dsf-marketing-dubai) kicking off right after the holiday. Pick two or three of these National Day marketing ideas for the UAE, set your dates, and start your teaser before 2 December. If you would like help setting up campaigns like these, [contact the Nine To Nine Hub team](/contact) for a free proposal."
       }
     ]
   },
@@ -1251,7 +1251,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Need a team to plan this for you? Nine to Nine Hub is a [digital marketing agency in Dubai](/digital-marketing-services-dubai) that handles social media, SEO, paid ads and video for UAE brands."
+        "text": "Need a team to plan this for you? Nine To Nine Hub is a [digital marketing agency in Dubai](/digital-marketing-services-dubai) that handles social media, SEO, paid ads and video for UAE brands."
       },
       {
         "type": "h2",
@@ -1575,7 +1575,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Your DSF marketing Dubai plan can carry your sales from December into January. Pick two or three of these ideas, set your dates and start your teaser before 4 December. If you would like help setting up campaigns like these, [contact the Nine to Nine Hub team](/contact) for a free proposal."
+        "text": "Your DSF marketing Dubai plan can carry your sales from December into January. Pick two or three of these ideas, set your dates and start your teaser before 4 December. If you would like help setting up campaigns like these, [contact the Nine To Nine Hub team](/contact) for a free proposal."
       }
     ]
   },
@@ -1694,7 +1694,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Need a team to plan this for you? Nine to Nine Hub is a [digital marketing agency in Dubai](/) that handles social media, SEO, paid ads and video for UAE brands."
+        "text": "Need a team to plan this for you? Nine To Nine Hub is a [digital marketing agency in Dubai](/) that handles social media, SEO, paid ads and video for UAE brands."
       },
       {
         "type": "h2",
@@ -2035,7 +2035,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Your New Year marketing UAE plan can carry your sales from December into the first quarter. Pick two or three of these ideas, set your dates and start your teaser before 20 December. If you would like help setting up campaigns like these, [contact the Nine to Nine Hub team](/contact) for a free proposal."
+        "text": "Your New Year marketing UAE plan can carry your sales from December into the first quarter. Pick two or three of these ideas, set your dates and start your teaser before 20 December. If you would like help setting up campaigns like these, [contact the Nine To Nine Hub team](/contact) for a free proposal."
       }
     ]
   }

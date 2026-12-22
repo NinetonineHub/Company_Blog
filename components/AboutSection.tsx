@@ -21,8 +21,9 @@ export default function AboutSection() {
             </h2>
             <div className="space-y-4 text-[16px] sm:text-[17px] lg:text-[18px] text-[#6F6261] font-sans leading-relaxed font-normal">
               <p>
-                Nine to Nine Hub is a digital marketing team in Dubai, UAE. We help
-                regional businesses reach new buyers and grow revenue. Our team
+                Nine To Nine Hub (Nine To Nine Hub UAE) is a UAE-based Digital
+                Marketing &amp; Technology Agency in Dubai, United Arab Emirates. We
+                help regional businesses reach new buyers and grow revenue. Our team
                 brings strategy, creative content and modern technology together under
                 one roof.
               </p>
@@ -79,10 +80,17 @@ export default function AboutSection() {
                 Whether launching a new brand or scaling up sales, we provide the
                 right support.{" "}
                 <Link
+                  href="/about-nine-to-nine-hub-uae"
+                  className="text-[#5B0F18] font-semibold underline underline-offset-4 hover:text-[#430B12] transition-colors"
+                >
+                  About Nine To Nine Hub UAE
+                </Link>{" "}
+                shares our official UAE entity profile, or{" "}
+                <Link
                   href="/contact"
                   className="text-[#5B0F18] font-semibold underline underline-offset-4 hover:text-[#430B12] transition-colors"
                 >
-                  Contact our team
+                  contact our team
                 </Link>{" "}
                 today to discuss your next growth goals.
               </p>

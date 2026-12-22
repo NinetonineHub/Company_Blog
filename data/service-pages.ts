@@ -90,14 +90,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     canonicalUrl: "https://ninetoninehub.com/seo",
     navLabel: "SEO Services",
     breadcrumbName: "SEO Services in Dubai",
-    seoTitle: "SEO Services in Dubai for Business Growth | Nine to Nine Hub",
+    seoTitle: "SEO Services in Dubai for Business Growth | Nine To Nine Hub",
     metaDescription:
-      "Nine to Nine Hub offers technical SEO, keyword strategy, on-page optimisation and Google Business Profile management in Dubai. Get a free quote.",
+      "Nine To Nine Hub offers technical SEO, keyword strategy, on-page optimisation and Google Business Profile management in Dubai. Get a free quote.",
     serviceType: "Search Engine Optimization & Local SEO",
     eyebrow: "// ORGANIC SEARCH & LOCAL VISIBILITY",
     h1: "SEO Services in Dubai",
     heroSummary:
-      "Nine to Nine Hub helps businesses across Dubai and the UAE improve how customers discover their websites on Google. We pair technical website optimisation and keyword mapping with Google Business Profile management to strengthen organic search and Google Maps visibility.",
+      "Nine To Nine Hub helps businesses across Dubai and the UAE improve how customers discover their websites on Google. We pair technical website optimisation and keyword mapping with Google Business Profile management to strengthen organic search and Google Maps visibility.",
     primaryCtaLabel: "Request an SEO Proposal",
     secondaryCtaLabel: "Explore SEO Deliverables",
     secondaryCtaHref: "#service-capabilities",
@@ -165,7 +165,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     audienceHeading: "Verified Search Work for Regional Brands",
     audienceParagraphs: [
       "Our SEO and Google Business Profile services support hospitality, travel and charter, corporate advisory and commercial service brands looking to strengthen organic discovery across the UAE.",
-      "Within our UAE portfolio, Nine to Nine Hub has delivered search engine optimization for Go Bus Tourism and combined search optimization with Google Business Profile management for Tiger Yacht.",
+      "Within our UAE portfolio, Nine To Nine Hub has delivered search engine optimization for Go Bus Tourism and combined search optimization with Google Business Profile management for Tiger Yacht.",
     ],
     clientReferences: [
       {
@@ -231,14 +231,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     canonicalUrl: "https://ninetoninehub.com/social-media",
     navLabel: "Social Media Marketing",
     breadcrumbName: "Social Media Marketing",
-    seoTitle: "Social Media Marketing Agency in Dubai | Nine to Nine Hub",
+    seoTitle: "Social Media Marketing Agency in Dubai | Nine To Nine Hub",
     metaDescription:
       "Grow your UAE brand with social media marketing in Dubai: posters, carousels, reels, monthly calendars, scheduling and community management.",
     serviceType: "Social Media Management & Content Creation",
     eyebrow: "// SOCIAL CHANNELS & BRAND CONSISTENCY",
     h1: "Social Media Marketing in Dubai",
     heroSummary:
-      "Nine to Nine Hub manages social media channels for Dubai and GCC businesses that want a consistent, on-brand presence. From custom posters, carousels and short-form reels to monthly content calendars, scheduling and community engagement, our team handles end-to-end execution.",
+      "Nine To Nine Hub manages social media channels for Dubai and GCC businesses that want a consistent, on-brand presence. From custom posters, carousels and short-form reels to monthly content calendars, scheduling and community engagement, our team handles end-to-end execution.",
     primaryCtaLabel: "Plan Your Social Calendar",
     secondaryCtaLabel: "See Social Deliverables",
     secondaryCtaHref: "#service-capabilities",
@@ -306,7 +306,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     audienceHeading: "Social Media Campaigns Across Diverse UAE Sectors",
     audienceParagraphs: [
       "Our social media management supports restaurants, food retail, commercial construction suppliers, travel agencies, yacht charters and corporate advisory firms operating in the UAE.",
-      "Nine to Nine Hub manages multi-format content calendars, posters, carousels and multi-platform handling for clients including Beyond Numbers, BlueMoon, Curry Xpress, Kanz Al Arab, Noor Altrhal, Taza Biryani, Taza Meat Shop and Tiger Yacht.",
+      "Nine To Nine Hub manages multi-format content calendars, posters, carousels and multi-platform handling for clients including Beyond Numbers, BlueMoon, Curry Xpress, Kanz Al Arab, Noor Altrhal, Taza Biryani, Taza Meat Shop and Tiger Yacht.",
     ],
     clientReferences: [
       {
@@ -334,7 +334,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     faqHeading: "Social Media Marketing: Frequently Asked Questions",
     faqs: [
       {
-        question: "Which platforms can Nine to Nine Hub manage?",
+        question: "Which platforms can Nine To Nine Hub manage?",
         answer:
           "Depending on your plan and audience, we handle Instagram, Facebook, Google Business Profile, YouTube, TikTok and LinkedIn (included in our Ultimate Enterprise package). We recommend the platforms where your buyers spend time.",
       },
@@ -382,14 +382,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     canonicalUrl: "https://ninetoninehub.com/video-production",
     navLabel: "Video Production",
     breadcrumbName: "Video Production",
-    seoTitle: "Video Production Company in Dubai | Nine to Nine Hub",
+    seoTitle: "Video Production Company in Dubai | Nine To Nine Hub",
     metaDescription:
-      "Video production in Dubai by Nine to Nine Hub: on-site shoots, creative scripting, editing, motion graphics and promotional reels. Get a quote.",
+      "Video production in Dubai by Nine To Nine Hub: on-site shoots, creative scripting, editing, motion graphics and promotional reels. Get a quote.",
     serviceType: "Video Production, Editing & Promotional Reels",
     eyebrow: "// ON-SITE SHOOTS & REELS",
     h1: "Video Production in Dubai",
     heroSummary:
-      "Nine to Nine Hub produces promotional reels and branded video content for businesses across Dubai and the UAE. From creative scripting and visual direction to on-site shooting, editing and motion graphics, we prepare video assets ready for Reels, YouTube and social campaigns.",
+      "Nine To Nine Hub produces promotional reels and branded video content for businesses across Dubai and the UAE. From creative scripting and visual direction to on-site shooting, editing and motion graphics, we prepare video assets ready for Reels, YouTube and social campaigns.",
     primaryCtaLabel: "Book a Video Consultation",
     secondaryCtaLabel: "Review Video Capabilities",
     secondaryCtaHref: "#service-capabilities",
@@ -429,7 +429,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
       heading: "Outdoor Shoots",
       paragraphs: [
         "Outdoor shoots are photo and video sessions planned and filmed on location for a brand's website, social media channels and ads.",
-        "Nine to Nine Hub aligns on-location filming and visual framing with your broader content plan so the resulting photo and video assets fit seamlessly across your social feeds, website pages and ad campaigns.",
+        "Nine To Nine Hub aligns on-location filming and visual framing with your broader content plan so the resulting photo and video assets fit seamlessly across your social feeds, website pages and ad campaigns.",
       ],
       ctaLabel: "Enquire About Outdoor Shoots",
       ctaHref: "/contact",
@@ -467,7 +467,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     audienceEyebrow: "// PRODUCTION IN PRACTICE",
     audienceHeading: "Verified Video Work Across UAE Restaurants, Travel & Corporate Brands",
     audienceParagraphs: [
-      "Video lets prospective customers experience your food, venue, fleet or advisory service before they ever send an enquiry. Nine to Nine Hub handles video shooting, editing and promotion as standalone shoots or part of ongoing retainers.",
+      "Video lets prospective customers experience your food, venue, fleet or advisory service before they ever send an enquiry. Nine To Nine Hub handles video shooting, editing and promotion as standalone shoots or part of ongoing retainers.",
       "Our video production portfolio spans dining, food retail, travel and corporate services, with completed campaigns for Taza Biryani, Taza Meat Shop, Curry Xpress, Vasanta Bhavan, Noor Altrhal, Tiger Yacht and DocView.",
     ],
     clientReferences: [
@@ -544,14 +544,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     canonicalUrl: "https://ninetoninehub.com/web-development",
     navLabel: "Web Development",
     breadcrumbName: "Web Development",
-    seoTitle: "Web Development Company in Dubai | Nine to Nine Hub",
+    seoTitle: "Web Development Company in Dubai | Nine To Nine Hub",
     metaDescription:
-      "Custom web design, UX architecture, responsive websites and backend integration in Dubai by Nine to Nine Hub. Request a free project quote.",
+      "Custom web design, UX architecture, responsive websites and backend integration in Dubai by Nine To Nine Hub. Request a free project quote.",
     serviceType: "Custom Web Design & Website Development",
     eyebrow: "// UX ARCHITECTURE & WEB ENGINEERING",
     h1: "Web Development in Dubai",
     heroSummary:
-      "Nine to Nine Hub designs and develops custom, responsive websites for Dubai and UAE businesses. We bring custom web design, UX architecture, mobile-friendly development, high-converting page layouts and backend integration together so visitors understand your offer and enquire easily.",
+      "Nine To Nine Hub designs and develops custom, responsive websites for Dubai and UAE businesses. We bring custom web design, UX architecture, mobile-friendly development, high-converting page layouts and backend integration together so visitors understand your offer and enquire easily.",
     primaryCtaLabel: "Discuss Your Website Project",
     secondaryCtaLabel: "Explore Web Deliverables",
     secondaryCtaHref: "#service-capabilities",
@@ -616,7 +616,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
       },
     ],
     audienceEyebrow: "// LAUNCHED UAE WEBSITES",
-    audienceHeading: "Verified Web Projects Delivered by Nine to Nine Hub",
+    audienceHeading: "Verified Web Projects Delivered by Nine To Nine Hub",
     audienceParagraphs: [
       "Whether a business needs a focused corporate presence or a multi-service digital platform integrated with operational workflows, we build around practical business requirements.",
       "Completed website builds in our portfolio include Noor Altrhal (custom travel website design, brand logo, infrastructure setup, itinerary and backend support), Kanz Al Arab (website design and logo identity) and BlueMoon (website design paired with content strategy).",
@@ -693,14 +693,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     canonicalUrl: "https://ninetoninehub.com/paid-ads",
     navLabel: "Paid Advertising",
     breadcrumbName: "Paid Advertising",
-    seoTitle: "Paid Ads and PPC Agency in Dubai | Nine to Nine Hub",
+    seoTitle: "Paid Ads and PPC Agency in Dubai | Nine To Nine Hub",
     metaDescription:
-      "Google Ads, Meta Ads and TikTok Ads management in Dubai by Nine to Nine Hub: targeting, A/B testing and optimisation. Client covers ad spend.",
+      "Google Ads, Meta Ads and TikTok Ads management in Dubai by Nine To Nine Hub: targeting, A/B testing and optimisation. Client covers ad spend.",
     serviceType: "Paid Advertising & Performance Marketing",
     eyebrow: "// PAID ACQUISITION & CAMPAIGN OPTIMISATION",
     h1: "Paid Advertising in Dubai",
     heroSummary:
-      "Nine to Nine Hub plans, launches and optimises paid advertising campaigns across Google Ads, Meta Ads (Instagram and Facebook) and TikTok Ads for Dubai and UAE businesses. We focus on audience targeting, ad creative A/B testing and ongoing campaign optimisation, with advertising spend handled separately by the client.",
+      "Nine To Nine Hub plans, launches and optimises paid advertising campaigns across Google Ads, Meta Ads (Instagram and Facebook) and TikTok Ads for Dubai and UAE businesses. We focus on audience targeting, ad creative A/B testing and ongoing campaign optimisation, with advertising spend handled separately by the client.",
     heroNote:
       "Transparent billing note: All paid media budgets (advertising spend) are paid directly and handled separately by the client.",
     primaryCtaLabel: "Request a Paid Ads Proposal",
@@ -770,7 +770,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     audienceHeading: "Paid Media & Lead Generation for Dubai Businesses",
     audienceParagraphs: [
       "Paid advertising works for UAE companies that want immediate campaign visibility on Google search results or across Instagram, Facebook and TikTok feeds while longer-term organic SEO builds momentum.",
-      "Within our verified portfolio, Nine to Nine Hub delivers performance marketing and lead generation campaigns for DocView alongside ongoing paid ads management across our Starter, Business Scale and Ultimate Enterprise marketing packages (with ad spend handled separately by the client).",
+      "Within our verified portfolio, Nine To Nine Hub delivers performance marketing and lead generation campaigns for DocView alongside ongoing paid ads management across our Starter, Business Scale and Ultimate Enterprise marketing packages (with ad spend handled separately by the client).",
     ],
     clientReferences: [
       {
@@ -783,7 +783,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     faqHeading: "Paid Advertising: Frequently Asked Questions",
     faqs: [
       {
-        question: "Which paid advertising platforms does Nine to Nine Hub manage?",
+        question: "Which paid advertising platforms does Nine To Nine Hub manage?",
         answer:
           "We set up and optimise paid campaigns across Google Ads, Meta Ads (Facebook and Instagram) and TikTok Ads.",
       },
@@ -831,14 +831,14 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     canonicalUrl: "https://ninetoninehub.com/logo-brand-design",
     navLabel: "Logo & Brand Design",
     breadcrumbName: "Logo & Brand Design",
-    seoTitle: "Logo and Brand Design in Dubai | Nine to Nine Hub",
+    seoTitle: "Logo and Brand Design in Dubai | Nine To Nine Hub",
     metaDescription:
-      "Logo and brand design in Dubai by Nine to Nine Hub: unique logo suites, brand guidelines, typography, colour palettes and marketing collateral.",
+      "Logo and brand design in Dubai by Nine To Nine Hub: unique logo suites, brand guidelines, typography, colour palettes and marketing collateral.",
     serviceType: "Logo Design & Brand Visual Identity",
     eyebrow: "// VISUAL IDENTITY & BRANDING",
     h1: "Logo and Brand Design in Dubai",
     heroSummary:
-      "Logo and brand design creates a business's visual identity, including its logo, typography, colours and marketing materials. Nine to Nine Hub designs cohesive brand systems for companies across Dubai and the UAE so your digital channels and marketing collateral stay recognisable.",
+      "Logo and brand design creates a business's visual identity, including its logo, typography, colours and marketing materials. Nine To Nine Hub designs cohesive brand systems for companies across Dubai and the UAE so your digital channels and marketing collateral stay recognisable.",
     primaryCtaLabel: "Request a Branding Proposal",
     secondaryCtaLabel: "Explore Branding Deliverables",
     secondaryCtaHref: "#service-capabilities",
@@ -905,7 +905,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     audienceEyebrow: "// BRANDING PORTFOLIO",
     audienceHeading: "Verified Logo and Branding Projects in the UAE",
     audienceParagraphs: [
-      "Nine to Nine Hub supports businesses across travel and tourism, construction and hospitality in building consistent visual identities alongside their digital marketing.",
+      "Nine To Nine Hub supports businesses across travel and tourism, construction and hospitality in building consistent visual identities alongside their digital marketing.",
       "Our portfolio includes logo design projects for BlueMoon, Kanz Al Arab and Noor Altrhal, as well as branding and ongoing creative work for Taza Biryani.",
     ],
     clientReferences: [
@@ -915,7 +915,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
         scope: "Logo design, website design, social media management & content strategy",
         websiteUrl: "https://bluemoonsteelfab.ae",
         imageUrl: "/images/portfolio/blue.webp",
-        imageAlt: "BlueMoon logo - client of Nine to Nine Hub",
+        imageAlt: "BlueMoon logo - client of Nine To Nine Hub",
       },
       {
         name: "Kanz Al Arab",
@@ -923,7 +923,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
         scope: "Logo design, website design & social media handling",
         websiteUrl: "https://kanzalarab.ae",
         imageUrl: "/images/websites/kanzalarablogo.webp",
-        imageAlt: "Kanz Al Arab logo - client of Nine to Nine Hub",
+        imageAlt: "Kanz Al Arab logo - client of Nine To Nine Hub",
       },
       {
         name: "Noor Altrhal",
@@ -931,7 +931,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
         scope: "Brand logo design, website design & full travel digital ecosystem",
         websiteUrl: "https://nooraltrhal.com",
         imageUrl: "/images/websites/noorlogo.webp",
-        imageAlt: "Noor Altrhal logo - client of Nine to Nine Hub",
+        imageAlt: "Noor Altrhal logo - client of Nine To Nine Hub",
       },
       {
         name: "Taza Biryani",
@@ -943,7 +943,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, ServicePageContent> = {
     faqHeading: "Logo and Brand Design: Frequently Asked Questions",
     faqs: [
       {
-        question: "What does logo and brand design include at Nine to Nine Hub?",
+        question: "What does logo and brand design include at Nine To Nine Hub?",
         answer:
           "Our branding scope covers unique logo suite design, brand visual identity systems and brand guidelines, typography and colour palettes, and marketing collateral and graphic assets.",
       },

@@ -285,7 +285,7 @@ export const SERVICES_DATA: Service[] = [
     title: "Outdoor Shoot",
     exploreLabel: "Explore outdoor shoots",
     href: "/video-production#outdoor-shoots",
-    shortDescription: "Nine to Nine Hub aligns on-location filming and visual framing with your broader content plan across social feeds, website pages and ads.",
+    shortDescription: "Nine To Nine Hub aligns on-location filming and visual framing with your broader content plan across social feeds, website pages and ads.",
     detailedDescription: "Outdoor shoots are photo and video sessions planned and filmed on location for a brand's website, social media channels and ads.",
     tag: "ON LOCATION",
     accentColor: "#5B0F18",

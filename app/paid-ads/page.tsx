@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: content.seoTitle,
     description: content.metaDescription,
     url: content.canonicalUrl,
-    siteName: "Nine to Nine Hub",
+    siteName: "Nine To Nine Hub",
     type: "website",
   },
   twitter: {

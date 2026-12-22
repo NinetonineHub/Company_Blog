@@ -8,7 +8,13 @@ import PartnerSolutionsSection from "@/components/PartnerSolutionsSection";
 import GrowthPackagesSection from "@/components/GrowthPackagesSection";
 import SectionReveal from "@/components/SectionReveal";
 import HeroWireframeBackground from "@/components/HeroWireframeBackground";
-import { COMPANY_INFO } from "@/data/company";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import {
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  getOrganizationSchema,
+  getWebsiteSchema,
+} from "@/lib/schema";
 
 const ServicesHero3DCanvas = dynamic(() => import("@/components/ServicesHero3DCanvas"), {
   ssr: false,
@@ -16,121 +22,98 @@ const ServicesHero3DCanvas = dynamic(() => import("@/components/ServicesHero3DCa
 });
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Services in Dubai | Nine to Nine Hub",
+  title: "Digital Marketing Services in Dubai | Nine To Nine Hub",
   description:
-    "Digital marketing services in Dubai from Nine to Nine Hub: SEO, social media, video production, web development & paid ads. Get a free quote today.",
+    "Digital marketing services in Dubai from Nine To Nine Hub UAE: SEO, social media, video production, web development & paid ads. Get a free quote today.",
   alternates: {
     canonical: "https://ninetoninehub.com/digital-marketing-services-dubai",
   },
   openGraph: {
-    title: "Digital Marketing Services in Dubai | Nine to Nine Hub",
+    title: "Digital Marketing Services in Dubai | Nine To Nine Hub",
     description:
-      "Digital marketing services in Dubai from Nine to Nine Hub: SEO, social media, video production, web development & paid ads. Get a free quote today.",
+      "Digital marketing services in Dubai from Nine To Nine Hub UAE: SEO, social media, video production, web development & paid ads. Get a free quote today.",
     url: "https://ninetoninehub.com/digital-marketing-services-dubai",
-    siteName: "Nine to Nine Hub",
+    siteName: "Nine To Nine Hub",
     type: "website",
   },
 };
 
-const professionalServiceJsonLd = {
+const servicesGraphJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: COMPANY_INFO.brandName,
-  url: "https://ninetoninehub.com/digital-marketing-services-dubai",
-  logo: COMPANY_INFO.logoUrl,
-  image: COMPANY_INFO.logoUrl,
-  description:
-    "Digital marketing services in Dubai from Nine to Nine Hub: SEO, social media, video production, web development & paid ads. Get a free quote today.",
-  telephone: COMPANY_INFO.phone,
-  email: COMPANY_INFO.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: COMPANY_INFO.streetAddress,
-    addressLocality: "Dubai",
-    addressRegion: "Dubai",
-    addressCountry: "AE",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: "25.2697",
-    longitude: "55.3340",
-  },
-  openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
-  sameAs: COMPANY_INFO.sameAs,
-  priceRange: "$$",
-};
-
-const itemListJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Digital Marketing Services in Dubai",
-  itemListElement: [
+  "@graph": [
+    getOrganizationSchema({ includeOfferCatalog: true }),
+    getWebsiteSchema(),
     {
-      "@type": "ListItem",
-      position: 1,
-      name: "Social Media Management in Dubai",
-      url: "https://ninetoninehub.com/social-media",
+      "@type": "WebPage",
+      "@id": "https://ninetoninehub.com/digital-marketing-services-dubai#webpage",
+      url: "https://ninetoninehub.com/digital-marketing-services-dubai",
+      name: "Digital Marketing Services in Dubai | Nine To Nine Hub",
+      description:
+        "Digital marketing services in Dubai from Nine To Nine Hub UAE: SEO, social media, video production, web development & paid ads. Get a free quote today.",
+      isPartOf: {
+        "@id": WEBSITE_ID,
+      },
+      about: {
+        "@id": ORGANIZATION_ID,
+      },
+      publisher: {
+        "@id": ORGANIZATION_ID,
+      },
     },
     {
-      "@type": "ListItem",
-      position: 2,
-      name: "SEO Services in Dubai",
-      url: "https://ninetoninehub.com/seo",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Google Business Profile Management",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      name: "Video Production & Reels",
-      url: "https://ninetoninehub.com/video-production",
-    },
-    {
-      "@type": "ListItem",
-      position: 5,
-      name: "Website Development in Dubai",
-      url: "https://ninetoninehub.com/web-development",
-    },
-    {
-      "@type": "ListItem",
-      position: 6,
-      name: "Logo & Brand Design",
-      url: "https://ninetoninehub.com/logo-brand-design",
-    },
-    {
-      "@type": "ListItem",
-      position: 7,
-      name: "Paid Ads Management",
-      url: "https://ninetoninehub.com/paid-ads",
-    },
-    {
-      "@type": "ListItem",
-      position: 8,
-      name: "Lead Generation",
-      url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
-    },
-  ],
-};
-
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://ninetoninehub.com/",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Services",
-      item: "https://ninetoninehub.com/digital-marketing-services-dubai",
+      "@type": "ItemList",
+      "@id": "https://ninetoninehub.com/digital-marketing-services-dubai#itemlist",
+      name: "Digital Marketing Services in Dubai",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Social Media Management in Dubai",
+          url: "https://ninetoninehub.com/social-media",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "SEO Services in Dubai",
+          url: "https://ninetoninehub.com/seo",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Google Business Profile Management",
+          url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: "Video Production & Reels",
+          url: "https://ninetoninehub.com/video-production",
+        },
+        {
+          "@type": "ListItem",
+          position: 5,
+          name: "Website Development in Dubai",
+          url: "https://ninetoninehub.com/web-development",
+        },
+        {
+          "@type": "ListItem",
+          position: 6,
+          name: "Logo & Brand Design",
+          url: "https://ninetoninehub.com/logo-brand-design",
+        },
+        {
+          "@type": "ListItem",
+          position: 7,
+          name: "Paid Ads Management",
+          url: "https://ninetoninehub.com/paid-ads",
+        },
+        {
+          "@type": "ListItem",
+          position: 8,
+          name: "Lead Generation",
+          url: "https://ninetoninehub.com/digital-marketing-services-dubai#our-services",
+        },
+      ],
     },
   ],
 };
@@ -145,18 +128,10 @@ const TOC_LINKS = [
 export default function ServicesPage() {
   return (
     <div className="pt-24 min-h-screen bg-[#F8F1E7]">
-      {/* Structured Data Scripts */}
+      {/* Unified Structured Data Graph */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesGraphJsonLd) }}
       />
 
       {/* 1. SERVICES HERO SECTION WITH 3D MAGIC CUBE */}
@@ -165,6 +140,14 @@ export default function ServicesPage() {
         <HeroWireframeBackground />
 
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Services", href: "/digital-marketing-services-dubai" },
+            ]}
+            className="mb-8"
+            align="responsive"
+          />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Hero Typography & CTA (Col 1 to 7) */}
             <div className="lg:col-span-7 text-center lg:text-left">
@@ -187,7 +170,7 @@ export default function ServicesPage() {
 
                 {/* Supporting Description (Concise, 3 lines, keyword at start) */}
                 <p className="text-[#6F6261] text-[16px] sm:text-[18px] max-w-xl mx-auto lg:mx-0 font-sans leading-relaxed mb-8 font-normal">
-                  Digital marketing services in Dubai from Nine to Nine Hub for UAE and GCC businesses. We provide performance SEO, social media, video production, custom web applications and paid advertising. Each service is built to maximize your return on investment.
+                  Digital marketing services in Dubai from Nine To Nine Hub for UAE and GCC businesses. We provide performance SEO, social media, video production, custom web applications and paid advertising. Each service is built to maximize your return on investment.
                 </p>
 
                 {/* CTA Buttons: Two real accessible links */}

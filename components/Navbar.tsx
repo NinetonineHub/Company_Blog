@@ -90,10 +90,10 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo Asset 9-9logo.png */}
-          <Link href="/" aria-label="Nine to Nine Hub Home" className="group flex items-center gap-3 z-50 shrink-0">
+          <Link href="/" aria-label="Nine To Nine Hub Home" className="group flex items-center gap-3 z-50 shrink-0">
             <img
               src="/images/websites/9-9logo.webp"
-              alt="Nine to Nine Hub Logo"
+              alt="Nine To Nine Hub Logo"
               width="140"
               height="44"
               decoding="async"
@@ -308,7 +308,7 @@ export default function Navbar() {
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <div className="flex justify-between text-[12px] sm:text-[13px] lg:text-[14px] text-[#6F6261] font-sans pt-2">
-                <span>UAE</span>
+                <span>{COMPANY_INFO.brandIdentifier}</span>
                 <span>{COMPANY_INFO.phone}</span>
               </div>
             </div>

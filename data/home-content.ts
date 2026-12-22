@@ -1,8 +1,8 @@
-export const HOMEPAGE_LAST_UPDATED_ISO = "2026-12-19";
-export const HOMEPAGE_LAST_UPDATED_DISPLAY = "December 19, 2026";
+export const HOMEPAGE_LAST_UPDATED_ISO = "2026-12-21";
+export const HOMEPAGE_LAST_UPDATED_DISPLAY = "December 21, 2026";
 
 export const HOMEPAGE_INTRO_TEXT =
-  "Nine to Nine Hub is a digital marketing agency in Dubai, UAE. We bring social media, SEO, Google Business Profile, video, websites, branding, paid ads, lead generation and outdoor shoots together, built around strategy and measurable results.";
+  "Nine To Nine Hub UAE is a digital marketing and technology agency based in Dubai, United Arab Emirates. We bring social media, SEO, Google Business Profile, video, websites, branding, paid ads, lead generation and outdoor shoots together, built around strategy and measurable results for brands across the UAE.";
 
 export interface HomepageServiceTableRow {
   service: string;

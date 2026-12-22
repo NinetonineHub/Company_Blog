@@ -7,7 +7,14 @@ import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/data/blog";
 import TableOfContents from "@/components/blog/TableOfContents";
 import ArticleBody from "@/components/blog/ArticleBody";
 import RelatedArticles from "@/components/blog/RelatedArticles";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { ArrowUpRight } from "lucide-react";
+import {
+  getOrganizationSchema,
+  getWebsiteSchema,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+} from "@/lib/schema";
 
 interface ArticlePageProps {
   params: {
@@ -26,7 +33,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const post = getPostBySlug(params.slug);
   if (!post) {
     return {
-      title: "Article Not Found | Nine to Nine Hub",
+      title: "Article Not Found | Nine To Nine Hub",
     };
   }
 
@@ -43,7 +50,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       title: post.seoTitle,
       description: post.metaDescription,
       url: canonicalUrl,
-      siteName: "Nine to Nine Hub",
+      siteName: "Nine To Nine Hub",
       type: "article",
       images: [
         {
@@ -64,48 +71,39 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
   const relatedPosts = getRelatedPosts(post.slug);
 
-  // Structured Data: BreadcrumbList + BlogPosting
+  // Structured Data: BlogPosting
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      getOrganizationSchema(),
+      getWebsiteSchema(),
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ninetoninehub.com",
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://ninetoninehub.com/blog",
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": post.title,
-            "item": `https://ninetoninehub.com/blog/${post.slug}`,
-          },
-        ],
+        "@type": "WebPage",
+        "@id": `https://ninetoninehub.com/blog/${post.slug}#webpage`,
+        "url": `https://ninetoninehub.com/blog/${post.slug}`,
+        "name": post.seoTitle,
+        "description": post.metaDescription,
+        "isPartOf": {
+          "@id": WEBSITE_ID,
+        },
+        "about": {
+          "@id": ORGANIZATION_ID,
+        },
       },
       {
         "@type": "BlogPosting",
         "@id": `https://ninetoninehub.com/blog/${post.slug}#article`,
-        "mainEntityOfPage": `https://ninetoninehub.com/blog/${post.slug}`,
+        "mainEntityOfPage": {
+          "@id": `https://ninetoninehub.com/blog/${post.slug}#webpage`,
+        },
         "headline": post.title,
         "description": post.metaDescription,
         "image": [`https://ninetoninehub.com${post.featuredImage}`],
+        "isPartOf": {
+          "@id": WEBSITE_ID,
+        },
         "publisher": {
-          "@type": "Organization",
-          "name": "Nine to Nine Hub",
-          "url": "https://ninetoninehub.com",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://ninetoninehub.com/images/websites/9-9logo.webp",
-          },
+          "@id": ORGANIZATION_ID,
         },
       },
     ],
@@ -122,25 +120,15 @@ export default function ArticlePage({ params }: ArticlePageProps) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-xs sm:text-sm font-sans text-[#6F6261] flex-wrap">
-              <li>
-                <Link href="/" className="hover:text-[#5B0F18] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li className="select-none text-[#5B0F18]/40">&gt;</li>
-              <li>
-                <Link href="/blog" className="hover:text-[#5B0F18] transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li className="select-none text-[#5B0F18]/40">&gt;</li>
-              <li className="text-[#5B0F18] font-medium truncate max-w-[200px] sm:max-w-md" aria-current="page">
-                {post.title}
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Blog", href: "/blog" },
+              { name: post.title, href: `/blog/${post.slug}` },
+            ]}
+            className="mb-8"
+            truncateLast
+          />
 
           {/* Article Header */}
           <header className="mb-10 sm:mb-12">

@@ -12,11 +12,6 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 const playfair = localFont({
   src: [
     {
-      path: "../public/fonts/playfair-display/PlayfairDisplay-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
       path: "../public/fonts/playfair-display/PlayfairDisplay-Medium.woff2",
       weight: "500",
       style: "normal",
@@ -67,13 +62,11 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ninetoninehub.com"),
-  title: "Nine to Nine Hub | The Hub of Digital Growth",
+  title: "Nine To Nine Hub | The Hub of Digital Growth",
   description:
-    "Nine to Nine Hub is a UAE digital agency delivering data-driven marketing, creative content, branding, SEO and high-performance web development solutions.",
-  alternates: {
-    canonical: "https://ninetoninehub.com/",
-  },
+    "Nine To Nine Hub (Nine To Nine Hub UAE) is a UAE-based Digital Marketing & Technology Agency delivering marketing, creative content, branding, SEO and web development solutions.",
   keywords: [
+    "Nine To Nine Hub UAE",
     "UAE Digital Agency",
     "Digital Marketing UAE",
     "Performance Marketing UAE",
@@ -82,21 +75,21 @@ export const metadata: Metadata = {
     "Next.js Web Development UAE",
     "Luxury Branding Agency UAE",
   ],
-  authors: [{ name: "Nine to Nine Hub" }],
+  authors: [{ name: "Nine To Nine Hub" }],
   openGraph: {
-    title: "Nine to Nine Hub | The Hub of Digital Growth",
+    title: "Nine To Nine Hub | The Hub of Digital Growth",
     description:
-      "A visionary UAE digital agency crafting high-performance marketing, creative experiences and technology solutions that help brands grow, connect and convert.",
+      "Nine To Nine Hub UAE is a Digital Marketing & Technology Agency crafting high-performance marketing, creative experiences and technology solutions that help brands grow, connect and convert.",
     url: "https://ninetoninehub.com/",
-    siteName: "Nine to Nine Hub",
+    siteName: "Nine To Nine Hub",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nine to Nine Hub | The Hub of Digital Growth",
+    title: "Nine To Nine Hub | The Hub of Digital Growth",
     description:
-      "UAE digital agency delivering data-driven marketing, creative content, branding, SEO and high-performance web development solutions.",
+      "Nine To Nine Hub UAE is a Digital Marketing & Technology Agency delivering data-driven marketing, creative content, branding, SEO and web development solutions.",
   },
   robots: {
     index: true,
@@ -137,9 +130,8 @@ export default function RootLayout({
 
         {/* Google tag (gtag.js) */}
         <Script
-          async
           src="https://www.googletagmanager.com/gtag/js?id=G-0PLKVFVW9L"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`

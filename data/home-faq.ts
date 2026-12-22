@@ -7,33 +7,33 @@ export interface HomeFaqItem {
 export const HOME_FAQS: HomeFaqItem[] = [
   {
     id: "what-does-nine-to-nine-hub-do",
-    question: "What does Nine to Nine Hub do?",
+    question: "What does Nine To Nine Hub do?",
     answer:
-      "Nine to Nine Hub is a digital marketing agency in Dubai, United Arab Emirates. We provide social media management, SEO, Google Business Profile management, video production, outdoor shoots, website development, logo and brand design, paid ads management and lead generation, all under one team, so your brand is found, trusted and contacted.",
+      "Nine To Nine Hub (Nine To Nine Hub UAE) is a Digital Marketing & Technology Agency in Dubai, United Arab Emirates. We provide social media management, SEO, Google Business Profile management, video production, website development, logo and brand design, paid ads management, lead generation and outdoor shoots, all under one team, so your brand is found, trusted and contacted.",
   },
   {
     id: "which-services-does-nine-to-nine-hub-offer",
-    question: "Which services does Nine to Nine Hub offer?",
+    question: "Which services does Nine To Nine Hub offer?",
     answer:
-      "Nine to Nine Hub offers nine services. Social media management covers content, posters and carousels. SEO covers technical and on-page work. Google Business Profile covers setup, local map pack and reviews. Video production covers reels, with outdoor shoots on location. We also build websites, design logos and brands, manage Google, Meta and TikTok ads, and run lead generation.",
+      "Nine To Nine Hub offers nine services. Social media management covers content, posters and carousels. SEO covers technical and on-page work. Google Business Profile covers setup, local map pack and reviews. Video production covers reels and shoots. We also build websites, design logos and brands, manage Google, Meta and TikTok ads, run lead generation and offer outdoor shoots.",
   },
   {
     id: "where-is-nine-to-nine-hub-located",
-    question: "Where is Nine to Nine Hub located?",
+    question: "Where is Nine To Nine Hub located?",
     answer:
-      "Nine to Nine Hub is based in Dubai, United Arab Emirates. Our office is at Residence - 1072, Block-B, Best Benefit Business Center, Abu Baker Al Siddique St., Dubai, UAE. We are open Monday to Saturday, 9:30 AM to 6:30 PM. Call +971 50 128 2100 or email info@ninetoninehub.com to request a free proposal.",
+      "Nine To Nine Hub is based in Dubai, United Arab Emirates. Our office is at Office No. B3-11, Best Benefit Center, Abu Baker Al Siddique St, Dubai, United Arab Emirates. We are open Monday to Saturday, 9:30 AM to 6:30 PM. Call +971 50 128 2100 or email info@ninetoninehub.com to request a free proposal.",
   },
   {
     id: "how-do-i-get-a-quote",
     question: "How do I get a quote?",
     answer:
-      "Contact Nine to Nine Hub to request a free proposal. We first review your business, your goals and your current website. We then recommend the services and the plan that fit, and explain the work, the priorities and how we will report progress. The proposal costs nothing.",
+      "Contact Nine To Nine Hub to request a free proposal. We first review your business, your goals and your current website. We then recommend the services and the plan that fit, and explain the work, the priorities and how we will report progress. The proposal costs nothing.",
   },
   {
     id: "can-i-combine-several-services",
     question: "Can I combine several services?",
     answer:
-      "Yes. Many projects work best when SEO, social media, video, website, ads and lead generation are planned together. Nine to Nine Hub handles all of them in one team, so your website, content and campaigns share the same goals and message, with clear reporting across all of them.",
+      "Yes. Many projects work best when SEO, social media, video, website, ads and lead generation are planned together. Nine To Nine Hub handles all of them in one team, so your website, content and campaigns share the same goals and message, with clear reporting across all of them.",
   },
   {
     id: "can-you-improve-your-existing-websites-google-rankings",
@@ -43,7 +43,7 @@ export const HOME_FAQS: HomeFaqItem[] = [
   },
   {
     id: "how-does-nine-to-nine-hub-work-with-a-new-client",
-    question: "How does Nine to Nine Hub work with a new client?",
+    question: "How does Nine To Nine Hub work with a new client?",
     answer:
       "We work in four steps. Discovery: we learn about your business, customers and goals. Strategy: we recommend the channels and priorities that fit your budget. Delivery: we build, create and launch, and keep you updated. Reporting and improvement: we track results, share them with you and refine the plan.",
   },

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import SectionReveal from "./SectionReveal";
+import Breadcrumbs from "./Breadcrumbs";
 import { INDIA_ROLES, UAE_ROLES, COMPANY_VALUES } from "@/data/careers";
 import {
   MapPin,
@@ -15,7 +16,7 @@ import {
 import JobApplicationForm from "./JobApplicationForm";
 
 export default function CareerSection() {
-  const [activeLocation, setActiveLocation] = useState<"India" | "UAE">("India");
+  const [activeLocation, setActiveLocation] = useState<"India" | "UAE">("UAE");
 
   const handleLocationToggle = (loc: "India" | "UAE") => {
     setActiveLocation(loc);
@@ -28,24 +29,15 @@ export default function CareerSection() {
       <div className="absolute right-1/4 bottom-1/4 w-[500px] h-[500px] bg-[#5B0F18]/3 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        {/* 1. VISIBLE BREADCRUMB */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center justify-center gap-2 text-xs font-sans text-[#6F6261]">
-            <li>
-              <Link href="/" className="hover:text-[#5B0F18] transition-colors">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-[#5B0F18]/40">
-              /
-            </li>
-            <li>
-              <span className="text-[#5B0F18] font-semibold" aria-current="page">
-                Careers
-              </span>
-            </li>
-          </ol>
-        </nav>
+        {/* 1. VISIBLE BREADCRUMB + BREADCRUMBLIST SCHEMA */}
+        <Breadcrumbs
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Careers", href: "/career" },
+          ]}
+          className="mb-6"
+          align="center"
+        />
 
         {/* 2. CAREER HERO INTRO */}
         <SectionReveal className="mb-16 sm:mb-20 text-center max-w-4xl mx-auto">
@@ -65,15 +57,13 @@ export default function CareerSection() {
             <span className="text-[#5B0F18]">Dubai & India</span>
           </h1>
           <p className="text-[#6F6261] text-[16px] sm:text-[18px] max-w-2xl mx-auto leading-relaxed font-sans font-normal mb-8">
-            Nine to Nine Hub is hiring for open digital marketing and creative positions.
-            We have active opportunities across our Dubai headquarters and our India
-            production teams. Explore our open roles in SEO, social media, design, video
+            Nine To Nine Hub (Nine To Nine Hub UAE) is a UAE-based Digital Marketing &amp; Technology Agency headquartered in Dubai, with recruitment opportunities available across both our Dubai office and our India production teams. Explore our open roles in SEO, social media, design, video
             editing and administration. Learn more{" "}
             <Link
               href="/about"
               className="text-[#5B0F18] font-semibold underline underline-offset-4 hover:text-[#430B12]"
             >
-              About Nine to Nine Hub
+              About Nine To Nine Hub
             </Link>
             , explore{" "}
             <Link
@@ -157,7 +147,7 @@ export default function CareerSection() {
             <SectionReveal>
               <div className="p-8 sm:p-10 rounded-3xl bg-white border border-[#5B0F18]/15 shadow-soft-card space-y-4 text-[15px] sm:text-[16px] text-[#6F6261] font-sans leading-relaxed">
                 <p>
-                  Nine to Nine Hub brings commercial strategy, creative storytelling,
+                  Nine To Nine Hub brings commercial strategy, creative storytelling,
                   search engine marketing, and modern web development together. Working
                   with our team means contributing directly to real client campaigns
                   across Dubai, Abu Dhabi, and the wider GCC region.
@@ -251,20 +241,8 @@ export default function CareerSection() {
               Open Positions in Dubai & India
             </h2>
 
-            {/* LOCATION SELECTOR / TOGGLE: [ INDIA ] [ UAE ] */}
+            {/* LOCATION SELECTOR / TOGGLE: [ UAE ] [ INDIA ] */}
             <div className="flex items-center justify-center gap-3 p-2 rounded-2xl bg-white border border-[#5B0F18]/15 w-max mx-auto mb-6 shadow-sm">
-              <button
-                type="button"
-                onClick={() => handleLocationToggle("India")}
-                className={`relative px-8 py-3 rounded-xl text-[12px] sm:text-[13px] font-sans font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
-                  activeLocation === "India"
-                    ? "bg-[#5B0F18] text-[#F8F1E7] shadow-wine"
-                    : "bg-transparent text-[#24191A] hover:text-[#5B0F18]"
-                }`}
-              >
-                <span>INDIA ({INDIA_ROLES.length})</span>
-              </button>
-
               <button
                 type="button"
                 onClick={() => handleLocationToggle("UAE")}
@@ -275,6 +253,18 @@ export default function CareerSection() {
                 }`}
               >
                 <span>UAE / DUBAI ({UAE_ROLES.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleLocationToggle("India")}
+                className={`relative px-8 py-3 rounded-xl text-[12px] sm:text-[13px] font-sans font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
+                  activeLocation === "India"
+                    ? "bg-[#5B0F18] text-[#F8F1E7] shadow-wine"
+                    : "bg-transparent text-[#24191A] hover:text-[#5B0F18]"
+                }`}
+              >
+                <span>INDIA ({INDIA_ROLES.length})</span>
               </button>
             </div>
 
@@ -404,7 +394,7 @@ export default function CareerSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             <div className="p-6 rounded-2xl bg-white border border-[#5B0F18]/15 shadow-soft-card">
               <h3 className="text-base sm:text-lg font-display font-semibold text-[#24191A] mb-2.5">
-                How can I apply for a job at Nine to Nine Hub?
+                How can I apply for a job at Nine To Nine Hub?
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#6F6261] leading-relaxed">
                 Select your preferred position on this page or visit the individual role listing. Fill out the application form with your contact details, resume, and introductory message.

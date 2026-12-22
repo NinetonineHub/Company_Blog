@@ -5,7 +5,13 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import AboutSection from "@/components/AboutSection";
 import SectionReveal from "@/components/SectionReveal";
 import HeroWireframeBackground from "@/components/HeroWireframeBackground";
-import { COMPANY_INFO } from "@/data/company";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import {
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  getOrganizationSchema,
+  getWebsiteSchema,
+} from "@/lib/schema";
 
 const AboutHero3DCanvas = dynamic(() => import("@/components/AboutHero3DCanvas"), {
   ssr: false,
@@ -14,104 +20,61 @@ const AboutHero3DCanvas = dynamic(() => import("@/components/AboutHero3DCanvas")
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ninetoninehub.com"),
-  title: "Digital Marketing Team in Dubai | About Nine to Nine Hub",
+  title: "Digital Marketing Team in Dubai | About Nine To Nine Hub",
   description:
-    "Meet the digital marketing team in Dubai behind Nine to Nine Hub. Our vision, values and how we grow UAE brands with SEO, social media and video.",
+    "Meet the Digital Marketing & Technology Agency team in Dubai behind Nine To Nine Hub UAE. Our vision, values and how we grow UAE brands with SEO, social media and video.",
   alternates: {
     canonical: "https://ninetoninehub.com/about",
   },
   openGraph: {
-    title: "Digital Marketing Team in Dubai | About Nine to Nine Hub",
+    title: "Digital Marketing Team in Dubai | About Nine To Nine Hub",
     description:
-      "Meet the digital marketing team in Dubai behind Nine to Nine Hub. Our vision, values and how we grow UAE brands with SEO, social media and video.",
+      "Meet the Digital Marketing & Technology Agency team in Dubai behind Nine To Nine Hub UAE. Our vision, values and how we grow UAE brands with SEO, social media and video.",
     url: "https://ninetoninehub.com/about",
-    siteName: "Nine to Nine Hub",
+    siteName: "Nine To Nine Hub",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Marketing Team in Dubai | About Nine to Nine Hub",
+    title: "Digital Marketing Team in Dubai | About Nine To Nine Hub",
     description:
-      "Meet the digital marketing team in Dubai behind Nine to Nine Hub. Our vision, values and how we grow UAE brands with SEO, social media and video.",
+      "Meet the Digital Marketing & Technology Agency team in Dubai behind Nine To Nine Hub UAE. Our vision, values and how we grow UAE brands with SEO, social media and video.",
   },
 };
 
 export default function AboutPage() {
-  const aboutPageSchema = {
+  const aboutJsonLd = {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    name: "Digital Marketing Team in Dubai | About Nine to Nine Hub",
-    description:
-      "Meet the digital marketing team in Dubai behind Nine to Nine Hub. Our vision, values and how we grow UAE brands with SEO, social media and video.",
-    url: "https://ninetoninehub.com/about",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "Nine to Nine Hub",
-      url: "https://ninetoninehub.com",
-    },
-  };
-
-  const professionalServiceSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: COMPANY_INFO.brandName,
-    url: COMPANY_INFO.websiteUrl,
-    logo: COMPANY_INFO.logoUrl,
-    image: COMPANY_INFO.logoUrl,
-    telephone: COMPANY_INFO.phone,
-    email: COMPANY_INFO.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: COMPANY_INFO.streetAddress,
-      addressLocality: "Dubai",
-      addressRegion: "Dubai",
-      addressCountry: "AE",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 25.275608286390266,
-      longitude: 55.328580084656615,
-    },
-    openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
-    sameAs: COMPANY_INFO.sameAs,
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+    "@graph": [
+      getOrganizationSchema(),
+      getWebsiteSchema(),
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://ninetoninehub.com/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "About",
-        item: "https://ninetoninehub.com/about",
+        "@type": "AboutPage",
+        "@id": "https://ninetoninehub.com/about#aboutpage",
+        name: "Digital Marketing Team in Dubai | About Nine To Nine Hub",
+        description:
+          "Meet the Digital Marketing & Technology Agency team in Dubai behind Nine To Nine Hub UAE. Our vision, values and how we grow UAE brands with SEO, social media and video.",
+        url: "https://ninetoninehub.com/about",
+        isPartOf: {
+          "@id": WEBSITE_ID,
+        },
+        about: {
+          "@id": ORGANIZATION_ID,
+        },
+        publisher: {
+          "@id": ORGANIZATION_ID,
+        },
       },
     ],
   };
 
   return (
     <div className="pt-24 min-h-screen bg-[#F8F1E7] overflow-x-hidden w-full">
-      {/* Structured Data: AboutPage, ProfessionalService, BreadcrumbList */}
+      {/* Structured Data: Official Entity Graph + AboutPage */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(professionalServiceSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
       />
 
       {/* 1. ABOUT HERO SECTION WITH 3D WIREFRAME ROCKET */}
@@ -120,28 +83,14 @@ export default function AboutPage() {
         <HeroWireframeBackground />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Visible Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-[12px] sm:text-[13px] font-sans text-[#6F6261] flex-wrap justify-center lg:justify-start">
-              <li>
-                <Link href="/" className="hover:text-[#5B0F18] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-[#5B0F18]/40">
-                /
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-[#5B0F18] font-semibold"
-                  aria-current="page"
-                >
-                  About
-                </Link>
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "About", href: "/about" },
+            ]}
+            className="mb-6"
+            align="responsive"
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Hero Typography & CTA (Col 1 to 7) */}
@@ -173,10 +122,10 @@ export default function AboutPage() {
 
                 {/* Supporting Description */}
                 <p className="text-[#6F6261] text-[16px] sm:text-[18px] lg:text-[19px] max-w-xl mx-auto lg:mx-0 font-sans leading-relaxed mb-8 font-normal">
-                  Nine to Nine Hub is a digital marketing team in Dubai, UAE. We
-                  bring strategy, creative media, SEO and web development
-                  together. We help regional businesses reach more customers and
-                  turn engagement into measurable revenue.
+                  Nine To Nine Hub (Nine To Nine Hub UAE) is a Digital Marketing
+                  &amp; Technology Agency in Dubai, UAE. We bring strategy,
+                  creative media, SEO and web development together to help
+                  regional businesses turn engagement into measurable revenue.
                 </p>
 
                 {/* Hero CTA Buttons */}

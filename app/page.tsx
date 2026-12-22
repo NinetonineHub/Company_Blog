@@ -4,124 +4,91 @@ import Hero from "@/components/Hero";
 import ServicesSection from "@/components/ServicesSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import PartnershipSection from "@/components/PartnershipSection";
+import TrustSection from "@/components/TrustSection";
 import SectionReveal from "@/components/SectionReveal";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { COMPANY_INFO } from "@/data/company";
 import { HOME_FAQS } from "@/data/home-faq";
 import {
   HOMEPAGE_LAST_UPDATED_DISPLAY,
   HOMEPAGE_LAST_UPDATED_ISO,
 } from "@/data/home-content";
+import {
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  getOrganizationSchema,
+  getWebsiteSchema,
+} from "@/lib/schema";
+import { slugify } from "@/lib/slugify";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Agency in Dubai | Nine to Nine Hub",
+  title: "Nine To Nine Hub UAE | Digital Marketing & Technology Agency",
   description:
-    "Digital marketing agency in Dubai offering SEO, social media, video production, web development & paid ads. Get a free proposal today.",
+    "Nine To Nine Hub UAE is a UAE-based digital marketing and technology agency: SEO, social media, ads, web, branding and video production.",
   alternates: {
     canonical: "https://ninetoninehub.com/",
   },
   openGraph: {
-    title: "Digital Marketing Agency in Dubai | Nine to Nine Hub",
+    title: "Nine To Nine Hub UAE | Digital Marketing & Technology Agency",
     description:
-      "Digital marketing agency in Dubai offering SEO, social media, video production, web development & paid ads. Get a free proposal today.",
+      "Nine To Nine Hub UAE is a UAE-based digital marketing and technology agency: SEO, social media, ads, web, branding and video production.",
     url: "https://ninetoninehub.com/",
-    siteName: "Nine to Nine Hub",
+    siteName: "Nine To Nine Hub UAE",
+    locale: "en_AE",
     type: "website",
+    images: [
+      {
+        url: "https://ninetoninehub.com/images/og-home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Nine To Nine Hub UAE, digital marketing and technology agency in Dubai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nine To Nine Hub UAE | Digital Marketing & Technology Agency",
+    description:
+      "Nine To Nine Hub UAE is a UAE-based digital marketing and technology agency: SEO, social media, ads, web, branding and video production.",
+    images: ["https://ninetoninehub.com/images/og-home.jpg"],
   },
 };
-
-const OFFER_CATALOG_SERVICES = [
-  "Social media management",
-  "SEO services",
-  "Google Business Profile management",
-  "Video production and reels",
-  "Outdoor shoots",
-  "Website development",
-  "Logo and brand design",
-  "Paid ads management",
-  "Lead generation",
-] as const;
 
 const homeGraphJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://ninetoninehub.com/#organization",
-      name: COMPANY_INFO.brandName,
-      url: COMPANY_INFO.websiteUrl,
-      logo: COMPANY_INFO.logoUrl,
-      image: COMPANY_INFO.logoUrl,
-      description:
-        "Digital marketing agency in Dubai offering SEO, social media, video production, web development & paid ads. Get a free proposal today.",
-      telephone: COMPANY_INFO.phone,
-      email: COMPANY_INFO.email,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: COMPANY_INFO.streetAddress,
-        addressLocality: "Dubai",
-        addressRegion: "Dubai",
-        addressCountry: "AE",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: "25.2697",
-        longitude: "55.3340",
-      },
-      areaServed: {
-        "@type": "City",
-        name: "Dubai",
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: COMPANY_INFO.phone,
-        email: COMPANY_INFO.email,
-        contactType: "customer service",
-      },
-      openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
-      sameAs: COMPANY_INFO.sameAs,
-      priceRange: "$$",
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Digital Marketing Services in Dubai",
-        itemListElement: OFFER_CATALOG_SERVICES.map((serviceName) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: serviceName,
-          },
-        })),
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://ninetoninehub.com/#website",
-      url: COMPANY_INFO.websiteUrl,
-      name: COMPANY_INFO.brandName,
-      publisher: {
-        "@id": "https://ninetoninehub.com/#organization",
-      },
-    },
+    getOrganizationSchema({ includeOfferCatalog: true }),
+    getWebsiteSchema(),
     {
       "@type": "WebPage",
       "@id": "https://ninetoninehub.com/#webpage",
-      url: COMPANY_INFO.websiteUrl,
-      name: "Digital Marketing Agency in Dubai | Nine to Nine Hub",
+      url: "https://ninetoninehub.com/",
+      name: "Nine To Nine Hub UAE | Digital Marketing & Technology Agency",
+      description:
+        "Nine To Nine Hub UAE is a UAE-based digital marketing and technology agency: SEO, social media, ads, web, branding and video production.",
       datePublished: "2026-09-19",
       dateModified: HOMEPAGE_LAST_UPDATED_ISO,
       isPartOf: {
-        "@id": "https://ninetoninehub.com/#website",
+        "@id": WEBSITE_ID,
       },
       about: {
-        "@id": "https://ninetoninehub.com/#organization",
+        "@id": ORGANIZATION_ID,
       },
       publisher: {
-        "@id": "https://ninetoninehub.com/#organization",
+        "@id": ORGANIZATION_ID,
+      },
+      author: {
+        "@id": ORGANIZATION_ID,
+      },
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["#hero-intro", "#faq"],
       },
     },
     {
       "@type": "FAQPage",
+      description:
+        "Answers to common questions about Nine To Nine Hub UAE: services, location, quotes and results.",
       mainEntity: HOME_FAQS.map((faq) => ({
         "@type": "Question",
         name: faq.question,
@@ -228,7 +195,7 @@ const HOW_WE_WORK_STEPS = [
   {
     id: "reporting-and-improvement",
     number: "04",
-    title: "Reporting and Improvement",
+    title: "Reporting and improvement",
     description:
       "We track results, share them with you and refine the plan.",
   },
@@ -256,8 +223,8 @@ export default function HomePage() {
           <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase font-medium block mb-3">
             // SELECTED CLIENTS
           </span>
-          <h2 id="trusted-clients" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
-            TRUSTED BY BUSINESSES ACROSS THE UAE
+          <h2 id="trusted-clients" className="eyebrow-heading text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] leading-[1.15]">
+            Trusted by Businesses Across the UAE
           </h2>
         </div>
 
@@ -270,7 +237,7 @@ export default function HomePage() {
                 <div className="group relative p-1 sm:p-1.5 rounded-[20px] border border-[#5B0F18]/35 hover:border-[#5B0F18] bg-transparent hover:shadow-[0_0_0_1px_rgba(91,15,24,0.25),0_0_25px_rgba(91,15,24,0.28),0_0_50px_rgba(91,15,24,0.12)] hover:scale-[1.05] transition-all duration-400 ease-out flex items-center justify-center cursor-pointer">
                   <img
                     src={client.logo}
-                    alt={`${client.name} logo - client of Nine to Nine Hub.`}
+                    alt={`${client.name} logo - client of Nine To Nine Hub.`}
                     width={200}
                     height={80}
                     decoding="async"
@@ -291,7 +258,7 @@ export default function HomePage() {
                   <div className="group relative p-1 sm:p-1.5 rounded-[20px] border border-[#5B0F18]/35 hover:border-[#5B0F18] bg-transparent hover:shadow-[0_0_0_1px_rgba(91,15,24,0.25),0_0_25px_rgba(91,15,24,0.28),0_0_50px_rgba(91,15,24,0.12)] hover:scale-[1.05] transition-all duration-400 ease-out flex items-center justify-center cursor-pointer">
                     <img
                       src={client.logo}
-                      alt={`${client.name} logo - client of Nine to Nine Hub.`}
+                      alt={`${client.name} logo - client of Nine To Nine Hub.`}
                       width={200}
                       height={80}
                       decoding="async"
@@ -322,7 +289,7 @@ export default function HomePage() {
                   <div className="group relative p-1 sm:p-1.5 rounded-[20px] border border-[#5B0F18]/35 hover:border-[#5B0F18] bg-transparent hover:shadow-[0_0_0_1px_rgba(91,15,24,0.25),0_0_25px_rgba(91,15,24,0.28),0_0_50px_rgba(91,15,24,0.12)] hover:scale-[1.05] transition-all duration-400 ease-out flex items-center justify-center cursor-pointer">
                     <img
                       src={client.logo}
-                      alt={`${client.name} logo - client of Nine to Nine Hub.`}
+                      alt={`${client.name} logo - client of Nine To Nine Hub.`}
                       width={200}
                       height={80}
                       decoding="async"
@@ -342,7 +309,7 @@ export default function HomePage() {
                 <div className="group relative p-1 sm:p-1.5 rounded-[20px] border border-[#5B0F18]/35 hover:border-[#5B0F18] bg-transparent hover:shadow-[0_0_0_1px_rgba(91,15,24,0.25),0_0_25px_rgba(91,15,24,0.28),0_0_50px_rgba(91,15,24,0.12)] hover:scale-[1.05] transition-all duration-400 ease-out flex items-center justify-center cursor-pointer">
                   <img
                     src={client.logo}
-                    alt={`${client.name} logo - client of Nine to Nine Hub.`}
+                    alt={`${client.name} logo - client of Nine To Nine Hub.`}
                     width={200}
                     height={80}
                     decoding="async"
@@ -376,7 +343,7 @@ export default function HomePage() {
                 <div className="group relative p-1 rounded-[20px] border border-[#5B0F18]/35 hover:border-[#5B0F18] bg-transparent hover:shadow-[0_0_0_1px_rgba(91,15,24,0.25),0_0_25px_rgba(91,15,24,0.28),0_0_50px_rgba(91,15,24,0.12)] hover:scale-[1.05] transition-all duration-400 ease-out flex items-center justify-center w-full h-24 sm:h-28">
                   <img
                     src={client.logo}
-                    alt={`${client.name} logo - client of Nine to Nine Hub.`}
+                    alt={`${client.name} logo - client of Nine To Nine Hub.`}
                     width={200}
                     height={80}
                     decoding="async"
@@ -398,17 +365,24 @@ export default function HomePage() {
               // WHO WE ARE
             </span>
             <h2 id="who-we-are" className="text-[38px] sm:text-[54px] lg:text-[68px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.12] mb-8">
-              About Nine to Nine Hub: <br />
+              About Nine To Nine Hub: <br />
               <span className="text-[#5B0F18]">
-                We Build the Future of Digital Growth
+                A Digital Marketing Agency in Dubai
               </span>
             </h2>
             <p className="text-[16px] sm:text-[18px] lg:text-[19px] text-[#24191A] font-normal leading-relaxed font-sans mb-6">
-              Nine to Nine Hub is a digital marketing agency in Dubai. We combine data-driven marketing, video production, SEO and web development to help brands grow across the UAE and GCC, with measurable results and a higher return on investment.
+              Nine To Nine Hub (Nine To Nine Hub UAE) is a Digital Marketing &amp; Technology Agency in Dubai. We combine data-driven marketing, video production, SEO and web development to help brands grow across the UAE and GCC, with clear reporting and measurable results.
             </p>
-            <p className="text-[15px] sm:text-[16px] lg:text-[17px] text-[#6F6261] leading-relaxed font-sans font-normal">
-              Operating from Dubai, UAE, Nine to Nine Hub merges data-driven marketing with video production. We combine search optimization and modern web technology to build scalable digital growth engines.
+            <p className="text-[15px] sm:text-[16px] lg:text-[17px] text-[#6F6261] leading-relaxed font-sans font-normal mb-5">
+              Operating from Dubai, UAE, Nine To Nine Hub merges data-driven marketing with video production. We combine search optimization and modern web technology to build scalable digital growth engines.
             </p>
+            <Link
+              href="/about-nine-to-nine-hub-uae"
+              className="inline-flex items-center gap-1.5 text-[14px] sm:text-[15px] font-sans font-semibold text-[#5B0F18] underline underline-offset-4 hover:text-[#430B12] transition-colors"
+            >
+              <span>About Nine To Nine Hub UAE</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </SectionReveal>
 
           {/* Open Composition Grid */}
@@ -463,7 +437,7 @@ export default function HomePage() {
               // AGENCY DIFFERENTIATORS
             </span>
             <h2 id="why-choose-us" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15]">
-              Why Choose Nine to Nine Hub?
+              Why Choose Nine To Nine Hub?
             </h2>
             <p className="text-[#6F6261] text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mt-4">
               Strategy, creative media, web technology and plain-language reporting brought together under one Dubai team.
@@ -482,7 +456,7 @@ export default function HomePage() {
                     <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans text-[#5B0F18] font-medium block mb-3 uppercase">
                       // {item.number}
                     </span>
-                    <h3 className="text-[20px] sm:text-[22px] xl:text-[24px] font-display font-semibold text-[#24191A] mb-2 leading-snug">
+                    <h3 id={slugify(item.title)} className="text-[20px] sm:text-[22px] xl:text-[24px] font-display font-semibold text-[#24191A] mb-2 leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-[13px] sm:text-[14px] xl:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
@@ -511,25 +485,27 @@ export default function HomePage() {
             </p>
           </SectionReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 list-none">
             {HOW_WE_WORK_STEPS.map((step, idx) => (
-              <SectionReveal key={step.id} delay={idx * 0.08}>
-                <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#5B0F18]/12 hover:border-[#5B0F18]/40 transition-all h-full flex flex-col justify-between hover:shadow-soft-card">
-                  <div>
-                    <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans text-[#5B0F18] font-medium block mb-3 uppercase tracking-wider">
-                      // STEP {step.number}
-                    </span>
-                    <h3 className="text-[22px] sm:text-[24px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
-                      {step.title}
-                    </h3>
-                    <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
-                      {step.description}
-                    </p>
+              <li key={step.id} className="h-full">
+                <SectionReveal delay={idx * 0.08} className="h-full">
+                  <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#5B0F18]/12 hover:border-[#5B0F18]/40 transition-all h-full flex flex-col justify-between hover:shadow-soft-card">
+                    <div>
+                      <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans text-[#5B0F18] font-medium block mb-3 uppercase tracking-wider">
+                        // STEP {step.number}
+                      </span>
+                      <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
+                        <strong className="font-semibold text-[#24191A]">
+                          {step.title}.
+                        </strong>{" "}
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </SectionReveal>
+                </SectionReveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -550,7 +526,7 @@ export default function HomePage() {
               LET&apos;S BUILD WHAT&apos;S NEXT.
             </p>
             <p className="text-[#6F6261] max-w-xl mx-auto text-[15px] sm:text-[16px] lg:text-[17px] font-sans font-normal mb-10">
-              Partner with Nine to Nine Hub for social media management, SEO, video production, paid ads and web development in Dubai.
+              Partner with Nine To Nine Hub UAE for social media management, SEO, video production, paid ads and web development in Dubai.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
@@ -573,8 +549,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 6.5. SECTION: CONDITIONAL TRUST SECTION (Renders nothing when empty) */}
+      <TrustSection />
+
       {/* 7. SECTION: HOMEPAGE FAQ (Server-rendered, above footer) */}
-      <section className="relative py-28 bg-[#FCF9F5] border-t border-[#5B0F18]/12 overflow-hidden">
+      <section id="faq" className="relative py-28 bg-[#FCF9F5] border-t border-[#5B0F18]/12 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
           <div className="mb-14 max-w-3xl">
             <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#5B0F18] uppercase block mb-3 font-medium">
@@ -594,7 +573,7 @@ export default function HomePage() {
                 key={faq.id}
                 className="p-6 sm:p-7 rounded-2xl bg-white border border-[#5B0F18]/12 hover:border-[#5B0F18]/35 transition-all h-full hover:shadow-soft-card"
               >
-                <h3 className="text-[20px] sm:text-[22px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
+                <h3 id={slugify(faq.question)} className="text-[20px] sm:text-[22px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
                   {faq.question}
                 </h3>
                 <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans font-normal">
@@ -614,7 +593,7 @@ export default function HomePage() {
             <time dateTime={HOMEPAGE_LAST_UPDATED_ISO} className="text-[#24191A] font-medium">
               {HOMEPAGE_LAST_UPDATED_DISPLAY}
             </time>{" "}
-            by Nine to Nine Hub.
+            by Nine To Nine Hub.
           </p>
         </div>
       </div>

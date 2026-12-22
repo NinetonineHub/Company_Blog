@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionReveal from "./SectionReveal";
 import { PORTFOLIO_PROJECTS, PORTFOLIO_CATEGORIES, PortfolioProject } from "@/data/portfolio";
+import { slugify } from "@/lib/slugify";
 import { Tag, ArrowUpRight, ArrowDown } from "lucide-react";
 
 const TAG_TO_SERVICE_HREF: Record<string, string> = {
@@ -140,7 +141,7 @@ export default function PortfolioSection() {
                     </span>
 
                     {/* Title */}
-                    <h3 className="text-[26px] sm:text-[30px] lg:text-[36px] font-display font-semibold text-[#24191A] group-hover:text-[#5B0F18] transition-colors leading-tight mb-3">
+                    <h3 id={slugify(project.title)} className="text-[26px] sm:text-[30px] lg:text-[36px] font-display font-semibold text-[#24191A] group-hover:text-[#5B0F18] transition-colors leading-tight mb-3">
                       {project.websiteUrl ? (
                         <a
                           href={project.websiteUrl}

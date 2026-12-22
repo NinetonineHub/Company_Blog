@@ -3,8 +3,15 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowDown, CheckCircle2, HelpCircle, Briefcase } from "lucide-react";
 import SectionReveal from "@/components/SectionReveal";
 import HeroWireframeBackground from "@/components/HeroWireframeBackground";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { COMPANY_INFO } from "@/data/company";
 import { ServicePageContent } from "@/data/service-pages";
+import {
+  getOrganizationSchema,
+  getWebsiteSchema,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+} from "@/lib/schema";
 
 interface ServiceDetailTemplateProps {
   content: ServicePageContent;
@@ -13,56 +20,36 @@ interface ServiceDetailTemplateProps {
 export default function ServiceDetailTemplate({ content }: ServiceDetailTemplateProps) {
   const serviceJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: content.h1,
-    serviceType: content.serviceType,
-    description: content.metaDescription,
-    url: content.canonicalUrl,
-    areaServed: {
-      "@type": "City",
-      name: "Dubai",
-    },
-    provider: {
-      "@type": "ProfessionalService",
-      name: COMPANY_INFO.brandName,
-      url: COMPANY_INFO.websiteUrl,
-      logo: COMPANY_INFO.logoUrl,
-      image: COMPANY_INFO.logoUrl,
-      telephone: COMPANY_INFO.phone,
-      email: COMPANY_INFO.email,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: COMPANY_INFO.streetAddress,
-        addressLocality: "Dubai",
-        addressRegion: "Dubai",
-        addressCountry: "AE",
-      },
-      openingHoursSpecification: COMPANY_INFO.businessHours.schemaSpec,
-      sameAs: COMPANY_INFO.sameAs,
-    },
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+    "@graph": [
+      getOrganizationSchema(),
+      getWebsiteSchema(),
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://ninetoninehub.com/",
+        "@type": "WebPage",
+        "@id": `${content.canonicalUrl}#webpage`,
+        url: content.canonicalUrl,
+        name: content.seoTitle,
+        description: content.metaDescription,
+        isPartOf: {
+          "@id": WEBSITE_ID,
+        },
+        about: {
+          "@id": ORGANIZATION_ID,
+        },
       },
       {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: "https://ninetoninehub.com/digital-marketing-services-dubai",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: content.breadcrumbName,
-        item: content.canonicalUrl,
+        "@type": "Service",
+        "@id": `${content.canonicalUrl}#service`,
+        name: content.h1,
+        serviceType: content.serviceType,
+        description: content.metaDescription,
+        url: content.canonicalUrl,
+        areaServed: {
+          "@type": "Country",
+          name: "United Arab Emirates",
+        },
+        provider: {
+          "@id": ORGANIZATION_ID,
+        },
       },
     ],
   };
@@ -73,45 +60,21 @@ export default function ServiceDetailTemplate({ content }: ServiceDetailTemplate
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
 
       {/* 1. SERVICE HERO SECTION (Lightweight SSR HTML + Wireframe Ambient Background) */}
       <section className="relative py-16 sm:py-24 lg:py-28 bg-[#FCF9F5] border-b border-[#5B0F18]/12 overflow-hidden">
         <HeroWireframeBackground />
 
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-          {/* Visible Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-[12px] sm:text-[13px] font-sans text-[#6F6261] flex-wrap">
-              <li>
-                <Link href="/" className="hover:text-[#5B0F18] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-[#5B0F18]/40">
-                /
-              </li>
-              <li>
-                <Link
-                  href="/digital-marketing-services-dubai"
-                  className="hover:text-[#5B0F18] transition-colors"
-                >
-                  Services
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-[#5B0F18]/40">
-                /
-              </li>
-              <li>
-                <span className="text-[#5B0F18] font-semibold" aria-current="page">
-                  {content.breadcrumbName}
-                </span>
-              </li>
-            </ol>
-          </nav>
+          {/* Visible Breadcrumb + BreadcrumbList JSON-LD */}
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Services", href: "/digital-marketing-services-dubai" },
+              { name: content.breadcrumbName, href: `/${content.slug}` },
+            ]}
+            className="mb-8"
+          />
 
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-3 mb-4">
@@ -303,7 +266,7 @@ export default function ServiceDetailTemplate({ content }: ServiceDetailTemplate
                         <div className="w-20 h-16 sm:w-24 sm:h-20 rounded-xl bg-[#FCF9F5] border border-[#5B0F18]/12 p-2.5 flex items-center justify-center shrink-0">
                           <img
                             src={client.imageUrl}
-                            alt={client.imageAlt || `${client.name} logo - client of Nine to Nine Hub`}
+                            alt={client.imageAlt || `${client.name} logo - client of Nine To Nine Hub`}
                             width={96}
                             height={80}
                             loading="lazy"

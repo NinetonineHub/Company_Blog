@@ -15,7 +15,7 @@ const DOMAIN_B64 = "bmluZXRvbmluZWh1Yi5jb20=";
 
 export default function ObfuscatedEmail({
   className = "",
-  ariaLabel = "Send email to Nine to Nine Hub",
+  ariaLabel = "Send email to Nine To Nine Hub",
 }: ObfuscatedEmailProps) {
   const [emailAddress, setEmailAddress] = useState<string | null>(null);
 

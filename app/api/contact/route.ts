@@ -221,7 +221,7 @@ ${senderMessage}`;
     });
 
     await transporter.sendMail({
-      from: `"Nine to Nine Hub Website" <${smtpUser}>`,
+      from: `"Nine To Nine Hub Website" <${smtpUser}>`,
       to: recipientList.join(", "),
       replyTo: senderEmail,
       subject: subject,
