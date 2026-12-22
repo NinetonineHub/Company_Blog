@@ -23,10 +23,10 @@ export default function Footer() {
           
           {/* Brand Col */}
           <div className="md:col-span-4 space-y-4">
-            <Link href="/" aria-label="Nine to Nine Hub Home" className="inline-block">
+            <Link href="/" aria-label="Nine To Nine Hub Home" className="inline-block">
               <img
                 src="/images/websites/9-9logo.webp"
-                alt="Nine to Nine Hub Logo"
+                alt="Nine To Nine Hub Logo"
                 loading="lazy"
                 decoding="async"
                 width="140"
@@ -38,7 +38,7 @@ export default function Footer() {
               {COMPANY_INFO.tagline}
             </p>
             <p className="text-[12px] sm:text-[13px] lg:text-[14px] text-[#F8F1E7]/80 leading-relaxed max-w-sm font-sans font-normal">
-              A Dubai-based digital marketing agency combining strategy, creative media, SEO and web development to grow UAE brands.
+              {COMPANY_INFO.brandIdentifier} is a UAE-based {COMPANY_INFO.category} combining strategy, creative media, SEO and web development to grow regional brands.
             </p>
 
             <div className="flex items-center gap-3 pt-3">
@@ -72,8 +72,8 @@ export default function Footer() {
               <a
                 href={COMPANY_INFO.socials.youtube}
                 target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
+                rel="noopener"
+                aria-label="Nine To Nine Hub on YouTube"
                 className="w-9 h-9 rounded-full bg-[#F8F1E7]/10 border border-[#F8F1E7]/20 flex items-center justify-center text-[#F8F1E7] hover:bg-[#F8F1E7] hover:text-[#5B0F18] transition-colors"
               >
                 <Youtube className="w-4 h-4" />
@@ -95,6 +95,11 @@ export default function Footer() {
               <li>
                 <Link href="/about" className="text-[#F8F1E7]/80 hover:text-white transition-colors">
                   ABOUT
+                </Link>
+              </li>
+              <li>
+                <Link href="/about-nine-to-nine-hub-uae" className="text-[#F8F1E7]/80 hover:text-white transition-colors">
+                  ABOUT NINE TO NINE HUB UAE
                 </Link>
               </li>
               <li>

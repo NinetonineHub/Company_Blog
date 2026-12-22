@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import SectionReveal from "./SectionReveal";
+import Breadcrumbs from "./Breadcrumbs";
 import { COMPANY_INFO } from "@/data/company";
 import {
   MapPin,
@@ -146,28 +147,15 @@ export default function ContactSection() {
       <div className="absolute left-1/2 top-20 -translate-x-1/2 w-[700px] h-[500px] bg-[#5B0F18]/5 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        {/* 1. VISIBLE BREADCRUMB */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center justify-center gap-2 text-xs font-sans text-[#6F6261]">
-            <li>
-              <Link href="/" className="hover:text-[#5B0F18] transition-colors">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-[#5B0F18]/40">
-              /
-            </li>
-            <li>
-              <Link
-                href="/contact"
-                className="text-[#5B0F18] font-semibold"
-                aria-current="page"
-              >
-                Contact
-              </Link>
-            </li>
-          </ol>
-        </nav>
+        {/* 1. VISIBLE BREADCRUMB + BREADCRUMBLIST SCHEMA */}
+        <Breadcrumbs
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Contact", href: "/contact" },
+          ]}
+          className="mb-6"
+          align="center"
+        />
 
         {/* 2. CONTACT CTA HERO SECTION */}
         <SectionReveal className="mb-16 sm:mb-20 text-center max-w-4xl mx-auto">
@@ -197,9 +185,9 @@ export default function ContactSection() {
               href="/about"
               className="text-[#5B0F18] font-semibold underline underline-offset-4 hover:text-[#430B12] transition-colors"
             >
-              digital marketing agency in Dubai
+              Digital Marketing &amp; Technology Agency in Dubai
             </Link>
-            . Tell us your goals in the form below and we will reply with a free
+            . Nine To Nine Hub (Nine To Nine Hub UAE) serves brands across the UAE — tell us your goals in the form below and we will reply with a free
             proposal within 24 business hours. Explore our{" "}
             <Link
               href="/digital-marketing-services-dubai"
@@ -251,9 +239,9 @@ export default function ContactSection() {
                         ADDRESS
                       </span>
                       <address className="not-italic text-[#24191A] font-sans text-xs sm:text-sm leading-snug font-medium whitespace-pre-line">
-                        Residence - 1072, Block-B,{"\n"}
-                        Best Benefit Business Center,{"\n"}
-                        Abu Baker Al Siddique St., Dubai, UAE.
+                        Office No. B3-11, Best Benefit Center,{"\n"}
+                        Abu Baker Al Siddique St,{"\n"}
+                        Dubai, United Arab Emirates
                       </address>
                     </div>
                   </div>
@@ -336,10 +324,10 @@ export default function ContactSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block relative h-72 w-full overflow-hidden"
-                  title="Open Nine to Nine Hub on Google Maps"
+                  title="Open Nine To Nine Hub on Google Maps"
                 >
                   <iframe
-                    title="Nine to Nine Hub office map in Dubai"
+                    title="Nine To Nine Hub office map in Dubai"
                     src={COMPANY_INFO.mapCoordinates.embedUrl}
                     width="100%"
                     height="100%"
@@ -352,10 +340,10 @@ export default function ContactSection() {
                   <div className="absolute bottom-4 left-4 right-4 p-3 rounded-2xl bg-white/95 backdrop-blur-md border border-[#5B0F18]/15 text-xs font-sans text-[#24191A] flex items-center justify-between shadow-sm">
                     <span className="font-medium text-[#5B0F18] flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" />
-                      Nine to Nine Hub Dubai
+                      {COMPANY_INFO.brandIdentifier}
                     </span>
                     <span className="text-[#6F6261] font-medium flex items-center gap-1 group-hover:text-[#5B0F18] transition-colors">
-                      Open Nine to Nine Hub on Google Maps
+                      Open Nine To Nine Hub on Google Maps
                       <ExternalLink className="w-3 h-3" />
                     </span>
                   </div>
@@ -652,7 +640,7 @@ export default function ContactSection() {
               // COMMON QUESTIONS
             </span>
             <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display font-semibold text-[#24191A] tracking-tight leading-snug">
-              Frequently Asked Questions about Contacting Nine to Nine Hub
+              Frequently Asked Questions about Contacting Nine To Nine Hub
             </h2>
           </SectionReveal>
 

@@ -9,6 +9,7 @@ import {
   HOMEPAGE_SERVICES_TABLE_ROWS,
   HOMEPAGE_SERVICE_DEFINITIONS,
 } from "@/data/home-content";
+import { slugify } from "@/lib/slugify";
 import { ArrowUpRight, CheckCircle, X, ExternalLink, Sparkles, Layers, Globe, ShieldCheck, Video } from "lucide-react";
 
 interface ServicesSectionProps {
@@ -60,7 +61,9 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
               </span>
             </h2>
             <p className="text-[#6F6261] max-w-md text-[16px] sm:text-[18px] lg:text-[19px] font-sans font-normal leading-relaxed">
-              Explore our {SERVICES_DATA.length} digital marketing services in Dubai, built to grow and scale UAE brands.
+              {showHomepageSeoBlocks
+                ? "As a digital marketing agency in Dubai, we plan every service around your goals, your audience and your budget."
+                : `Explore our ${SERVICES_DATA.length} digital marketing services in Dubai, built to grow and scale UAE brands.`}
             </p>
           </div>
         </SectionReveal>
@@ -146,7 +149,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
                     </div>
 
                     {/* Service Title */}
-                    <h3 className="text-[24px] sm:text-[26px] lg:text-[28px] xl:text-[30px] font-display font-semibold text-[#24191A] mb-3 group-hover:text-[#5B0F18] transition-colors leading-[1.2]">
+                    <h3 id={slugify(service.title)} className="text-[24px] sm:text-[26px] lg:text-[28px] xl:text-[30px] font-display font-semibold text-[#24191A] mb-3 group-hover:text-[#5B0F18] transition-colors leading-[1.2]">
                       {service.title}
                     </h3>
 
@@ -265,7 +268,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
               </div>
 
               {/* Modal Title */}
-              <h3 className="text-3xl sm:text-4xl lg:text-5xl font-display font-semibold text-[#24191A] mb-4 leading-tight">
+              <h3 id={`modal-${slugify(selectedService.title)}`} className="text-3xl sm:text-4xl lg:text-5xl font-display font-semibold text-[#24191A] mb-4 leading-tight">
                 {selectedService.title}
               </h3>
 
@@ -311,7 +314,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
                           <span className="text-[10px] sm:text-[11px] font-sans text-[#5B0F18] uppercase tracking-wider block mb-1 font-medium">
                             VIDEO PRODUCTION
                           </span>
-                          <h3 className="text-[24px] sm:text-[28px] font-display font-semibold text-[#24191A]">
+                          <h3 id={`modal-video-${slugify(client.name)}`} className="text-[24px] sm:text-[28px] font-display font-semibold text-[#24191A]">
                             {client.name}
                           </h3>
                         </div>
@@ -354,7 +357,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
                             <span className="text-[10px] sm:text-[11px] font-sans text-[#5B0F18] uppercase tracking-wider block mb-1 font-medium">
                               WEBSITE CREATION
                             </span>
-                            <h3 className="text-[24px] sm:text-[28px] font-display font-semibold text-[#24191A]">
+                            <h3 id={`modal-site-${slugify(site.name)}`} className="text-[24px] sm:text-[28px] font-display font-semibold text-[#24191A]">
                               {site.name}
                             </h3>
                           </div>
@@ -423,7 +426,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
                             )}
                           </div>
                           <div>
-                            <h3 className="text-[24px] font-display font-semibold text-[#24191A] mb-1">
+                            <h3 id={`modal-logo-${slugify(logo.name)}`} className="text-[24px] font-display font-semibold text-[#24191A] mb-1">
                               {logo.name}
                             </h3>
                             <span className="text-[10px] sm:text-[11px] font-sans text-[#5B0F18] uppercase block font-medium">
@@ -474,7 +477,7 @@ export default function ServicesSection({ showHomepageSeoBlocks = false }: Servi
                         key={i}
                         className="p-4 rounded-xl bg-[#F8F1E7]/40 border border-[#5B0F18]/15 flex flex-col justify-between gap-2"
                       >
-                        <h3 className="text-[24px] font-display font-semibold text-[#24191A]">
+                        <h3 id={`modal-client-${slugify(c.name)}`} className="text-[24px] font-display font-semibold text-[#24191A]">
                           {c.name}
                         </h3>
                         <div className="flex flex-wrap gap-1.5">

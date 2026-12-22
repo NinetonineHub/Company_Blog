@@ -54,6 +54,18 @@ const nextConfig = {
     return [
       {
         source: '/services',
+        has: [{ type: 'host', value: 'www.ninetoninehub.com' }],
+        destination: 'https://ninetoninehub.com/digital-marketing-services-dubai',
+        statusCode: 301,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.ninetoninehub.com' }],
+        destination: 'https://ninetoninehub.com/:path*',
+        statusCode: 301,
+      },
+      {
+        source: '/services',
         destination: '/digital-marketing-services-dubai',
         statusCode: 301,
       },
@@ -64,6 +76,15 @@ const nextConfig = {
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      {
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=2592000',
+          },
+        ],
       },
     ];
   },

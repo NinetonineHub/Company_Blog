@@ -5,6 +5,13 @@ import { ArrowUpRight, ArrowDown } from "lucide-react";
 import PortfolioSection from "@/components/PortfolioSection";
 import SectionReveal from "@/components/SectionReveal";
 import HeroWireframeBackground from "@/components/HeroWireframeBackground";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import {
+  getOrganizationSchema,
+  getWebsiteSchema,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+} from "@/lib/schema";
 
 const PortfolioHero3DCanvas = dynamic(() => import("@/components/PortfolioHero3DCanvas"), {
   ssr: false,
@@ -13,24 +20,24 @@ const PortfolioHero3DCanvas = dynamic(() => import("@/components/PortfolioHero3D
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ninetoninehub.com"),
-  title: "Digital Marketing Portfolio Dubai | Nine to Nine Hub",
+  title: "Digital Marketing Portfolio Dubai | Nine To Nine Hub",
   description:
     "See our digital marketing portfolio in Dubai: SEO, social media, video and web work for UAE restaurant, travel and construction brands. Get a quote.",
   alternates: {
     canonical: "https://ninetoninehub.com/portfolio",
   },
   openGraph: {
-    title: "Digital Marketing Portfolio Dubai | Nine to Nine Hub",
+    title: "Digital Marketing Portfolio Dubai | Nine To Nine Hub",
     description:
       "See our digital marketing portfolio in Dubai: SEO, social media, video and web work for UAE restaurant, travel and construction brands. Get a quote.",
     url: "https://ninetoninehub.com/portfolio",
-    siteName: "Nine to Nine Hub",
+    siteName: "Nine To Nine Hub",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Marketing Portfolio Dubai | Nine to Nine Hub",
+    title: "Digital Marketing Portfolio Dubai | Nine To Nine Hub",
     description:
       "See our digital marketing portfolio in Dubai: SEO, social media, video and web work for UAE restaurant, travel and construction brands. Get a quote.",
   },
@@ -39,47 +46,35 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   const collectionPageSchema = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Digital Marketing Portfolio Dubai | Nine to Nine Hub",
-    description:
-      "See our digital marketing portfolio in Dubai: SEO, social media, video and web work for UAE restaurant, travel and construction brands. Get a quote.",
-    url: "https://ninetoninehub.com/portfolio",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "Nine to Nine Hub",
-      url: "https://ninetoninehub.com",
-    },
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+    "@graph": [
+      getOrganizationSchema(),
+      getWebsiteSchema(),
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://ninetoninehub.com/",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Portfolio",
-        item: "https://ninetoninehub.com/portfolio",
+        "@type": "CollectionPage",
+        "@id": "https://ninetoninehub.com/portfolio#collectionpage",
+        name: "Digital Marketing Portfolio Dubai | Nine To Nine Hub",
+        description:
+          "See our digital marketing portfolio in Dubai: SEO, social media, video and web work for UAE restaurant, travel and construction brands. Get a quote.",
+        url: "https://ninetoninehub.com/portfolio",
+        isPartOf: {
+          "@id": WEBSITE_ID,
+        },
+        about: {
+          "@id": ORGANIZATION_ID,
+        },
+        publisher: {
+          "@id": ORGANIZATION_ID,
+        },
       },
     ],
   };
 
   return (
     <div className="pt-24 min-h-screen bg-[#F8F1E7]">
-      {/* Structured Data: CollectionPage and BreadcrumbList */}
+      {/* Structured Data: CollectionPage */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* 3. PORTFOLIO HERO SECTION WITH 3D DIGITAL LIGHT BULB / EARTH */}
@@ -88,26 +83,13 @@ export default function PortfolioPage() {
         <HeroWireframeBackground />
 
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-          {/* Visible Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-[12px] sm:text-[13px] font-sans text-[#6F6261] flex-wrap">
-              <li>
-                <Link href="/" className="hover:text-[#5B0F18] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true" className="text-[#5B0F18]/40">/</li>
-              <li>
-                <Link
-                  href="/portfolio"
-                  className="text-[#5B0F18] font-semibold"
-                  aria-current="page"
-                >
-                  Portfolio
-                </Link>
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Portfolio", href: "/portfolio" },
+            ]}
+            className="mb-8"
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Hero Typography & CTA (Col 1 to 7) */}
@@ -180,7 +162,7 @@ export default function PortfolioPage() {
             {/* Content Paragraphs */}
             <div className="space-y-6 text-[15px] sm:text-[16px] lg:text-[17px] text-[#6F6261] font-sans leading-relaxed">
               <p>
-                Nine to Nine Hub delivers focused digital marketing campaigns for ambitious businesses across the UAE. Our team combines strategic insight, creative media production, and modern technical execution. We turn online channels into measurable business growth. Discover more{" "}
+                Nine To Nine Hub delivers focused digital marketing campaigns for ambitious businesses across the UAE. Our team combines strategic insight, creative media production, and modern technical execution. We turn online channels into measurable business growth. Discover more{" "}
                 <Link
                   href="/about"
                   className="text-[#5B0F18] font-semibold underline underline-offset-4 hover:text-[#430B12] transition-colors"

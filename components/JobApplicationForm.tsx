@@ -11,7 +11,7 @@ interface JobApplicationFormProps {
 }
 
 export default function JobApplicationForm({
-  initialLocation = "India",
+  initialLocation = "UAE",
   initialPosition,
   isSpecificRole = false,
 }: JobApplicationFormProps) {
@@ -193,7 +193,7 @@ export default function JobApplicationForm({
         {isSpecificRole ? `Apply for ${formPosition}` : "Career Application Form"}
       </h2>
       <p className="text-[13px] sm:text-[14px] font-sans text-[#6F6261] mb-8 leading-relaxed">
-        Submit your profile directly to Nine to Nine Hub talent acquisition.
+        Submit your profile directly to Nine To Nine Hub talent acquisition.
       </p>
 
       {isSubmitted ? (
@@ -331,8 +331,8 @@ export default function JobApplicationForm({
                 onChange={(e) => handleFormLocationChange(e.target.value as "India" | "UAE")}
                 className="w-full px-4 py-3 rounded-xl bg-[#FCF9F5] border border-[#5B0F18]/15 text-[#24191A] text-[13px] sm:text-[14px] font-sans focus:border-[#5B0F18] focus:outline-none transition-colors"
               >
-                <option value="India">India</option>
                 <option value="UAE">UAE (Dubai)</option>
+                <option value="India">India</option>
               </select>
             </div>
           </div>
@@ -408,7 +408,7 @@ export default function JobApplicationForm({
               rows={4}
               value={formData.message}
               onChange={handleInputChange}
-              placeholder="Briefly introduce your background, key strengths, and why you would like to join Nine to Nine Hub..."
+              placeholder="Briefly introduce your background, key strengths, and why you would like to join Nine To Nine Hub..."
               className={`w-full px-4 py-3 rounded-xl bg-[#FCF9F5] border text-[#24191A] text-[13px] sm:text-[14px] font-sans focus:outline-none transition-colors ${
                 formErrors.message ? "border-red-500" : "border-[#5B0F18]/15 focus:border-[#5B0F18]"
               }`}

@@ -3,21 +3,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getAllPosts } from "@/data/blog";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { ArrowUpRight, Sparkles } from "lucide-react";
+import {
+  getOrganizationSchema,
+  getWebsiteSchema,
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Blog & UAE Campaign Guides | Nine to Nine Hub",
+  title: "Digital Marketing Blog & UAE Campaign Guides | Nine To Nine Hub",
   description:
-    "Digital marketing insights, UAE seasonal campaign guides and actionable business growth strategies from Nine to Nine Hub in Dubai.",
+    "Digital marketing insights, UAE seasonal campaign guides and actionable business growth strategies from Nine To Nine Hub UAE in Dubai.",
   alternates: {
     canonical: "https://ninetoninehub.com/blog",
   },
   openGraph: {
-    title: "Digital Marketing Blog & UAE Campaign Guides | Nine to Nine Hub",
+    title: "Digital Marketing Blog & UAE Campaign Guides | Nine To Nine Hub",
     description:
-      "Digital marketing insights, UAE seasonal campaign guides and actionable business growth strategies from Nine to Nine Hub in Dubai.",
+      "Digital marketing insights, UAE seasonal campaign guides and actionable business growth strategies from Nine To Nine Hub UAE in Dubai.",
     url: "https://ninetoninehub.com/blog",
-    siteName: "Nine to Nine Hub",
+    siteName: "Nine To Nine Hub",
     type: "website",
   },
 };
@@ -27,49 +34,35 @@ export default function BlogListingPage() {
   const featuredPost = posts[0]; // White Friday UAE 2026
   const latestPosts = posts; // All 5 posts
 
-  // Structured Data: Blog + BreadcrumbList
+  // Structured Data: Blog
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ninetoninehub.com",
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://ninetoninehub.com/blog",
-          },
-        ],
-      },
+      getOrganizationSchema(),
+      getWebsiteSchema(),
       {
         "@type": "Blog",
         "@id": "https://ninetoninehub.com/blog#blog",
         "url": "https://ninetoninehub.com/blog",
-        "name": "Nine to Nine Hub Digital Marketing Blog",
+        "name": "Nine To Nine Hub Digital Marketing Blog",
         "description":
-          "Digital marketing insights, UAE seasonal campaign guides and actionable business growth strategies from Nine to Nine Hub in Dubai.",
+          "Digital marketing insights, UAE seasonal campaign guides and actionable business growth strategies from Nine To Nine Hub UAE in Dubai.",
+        "isPartOf": {
+          "@id": WEBSITE_ID,
+        },
         "publisher": {
-          "@type": "Organization",
-          "name": "Nine to Nine Hub",
-          "url": "https://ninetoninehub.com",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://ninetoninehub.com/images/websites/9-9logo.webp",
-          },
+          "@id": ORGANIZATION_ID,
         },
         "blogPost": posts.map((post) => ({
           "@type": "BlogPosting",
+          "@id": `https://ninetoninehub.com/blog/${post.slug}#article`,
           "headline": post.title,
           "description": post.metaDescription,
           "url": `https://ninetoninehub.com/blog/${post.slug}`,
           "image": `https://ninetoninehub.com${post.featuredImage}`,
+          "publisher": {
+            "@id": ORGANIZATION_ID,
+          },
         })),
       },
     ],
@@ -86,19 +79,13 @@ export default function BlogListingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol className="flex items-center gap-2 text-xs sm:text-sm font-sans text-[#6F6261]">
-              <li>
-                <Link href="/" className="hover:text-[#5B0F18] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li className="select-none text-[#5B0F18]/40">&gt;</li>
-              <li className="text-[#5B0F18] font-medium" aria-current="page">
-                Blog
-              </li>
-            </ol>
-          </nav>
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Blog", href: "/blog" },
+            ]}
+            className="mb-8"
+          />
 
           {/* Blog Hero */}
           <section className="mb-16 sm:mb-20 text-center sm:text-left">

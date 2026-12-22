@@ -2,6 +2,7 @@
 
 import React from "react";
 import SectionReveal from "./SectionReveal";
+import { slugify } from "@/lib/slugify";
 
 export default function PartnershipSection() {
   return (
@@ -19,12 +20,13 @@ export default function PartnershipSection() {
               <span className="text-[10px] sm:text-[11px] lg:text-[12px] font-sans tracking-widest text-[#6F6261] uppercase font-medium block mb-3">
                 // NEW PARTNERSHIP
               </span>
-              <h2 id="ai-partnership" className="text-[30px] sm:text-[40px] lg:text-[48px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15] uppercase mb-3">
-                AI-POWERED SOLUTIONS<br />
-                <span className="text-[#5B0F18]">FOR EVERY BUSINESS.</span>
+              <h2 id="ai-partnership" className="eyebrow-heading text-[30px] sm:text-[40px] lg:text-[48px] font-display font-semibold text-[#24191A] leading-[1.15] mb-3">
+                AI-Powered Solutions{" "}
+                <br />
+                <span className="text-[#5B0F18]">for Every Business</span>
               </h2>
               <p className="text-[14px] sm:text-[15px] lg:text-[16px] font-sans text-[#6F6261] font-normal">
-                Nine to Nine Hub x Eyakkar Technologies
+                Nine To Nine Hub x Eyakkar Technologies
               </p>
             </div>
 
@@ -62,7 +64,7 @@ export default function PartnershipSection() {
                     <span className="text-[11px] sm:text-[12px] font-sans text-[#6F6261] tracking-wider uppercase font-medium block mb-1.5">
                       TECHNOLOGY / AI SOFTWARE
                     </span>
-                    <h3 className="text-[24px] sm:text-[28px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
+                    <h3 id={slugify("Eyakkar Technologies")} className="text-[24px] sm:text-[28px] font-display font-semibold text-[#24191A] mb-3 leading-snug">
                       Eyakkar Technologies
                     </h3>
                     <p className="text-[14px] sm:text-[15px] text-[#6F6261] leading-relaxed font-sans mb-6">
@@ -97,7 +99,7 @@ export default function PartnershipSection() {
                   <span className="text-[11px] sm:text-[12px] font-sans text-[#6F6261] tracking-wider uppercase font-medium block mb-4">
                     // TECHNOLOGY PARTNER
                   </span>
-                  <h3 className="text-[28px] sm:text-[34px] lg:text-[38px] xl:text-[42px] font-display font-semibold text-[#24191A] leading-[1.2] mb-6 tracking-tight">
+                  <h3 id={slugify("Software that runs your business. Marketing that grows it.")} className="text-[28px] sm:text-[34px] lg:text-[38px] xl:text-[42px] font-display font-semibold text-[#24191A] leading-[1.2] mb-6 tracking-tight">
                     Software that runs your business. Marketing that grows it.
                   </h3>
                   <p className="text-[14px] sm:text-[15px] lg:text-[16px] text-[#6F6261] leading-relaxed font-sans mb-8">

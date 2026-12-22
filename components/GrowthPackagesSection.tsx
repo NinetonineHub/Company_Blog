@@ -323,7 +323,7 @@ export default function GrowthPackagesSection() {
                     <div className="relative w-full h-full min-h-[220px] sm:min-h-[260px] flex-grow">
                       <img
                         src="/images/portfolio/3.webp"
-                        alt="Digital marketing services in Dubai - Nine to Nine Hub team at work"
+                        alt="Digital marketing services in Dubai - Nine To Nine Hub team at work"
                         width={600}
                         height={400}
                         loading="lazy"

@@ -46,7 +46,7 @@ export default function OrgChartSection() {
 
           <h2 id="team" className="text-[34px] sm:text-[42px] lg:text-[52px] font-display font-semibold text-[#24191A] tracking-tight leading-[1.15] mb-4 scroll-mt-24">
             The Digital Marketing Team <br />
-            <span className="text-[#5B0F18]">Behind Nine to Nine Hub</span>
+            <span className="text-[#5B0F18]">Behind Nine To Nine Hub</span>
           </h2>
 
           <p className="text-[#6F6261] text-[16px] sm:text-[18px] lg:text-[19px] font-sans font-normal max-w-xl mx-auto">
@@ -77,7 +77,7 @@ export default function OrgChartSection() {
                   </p>
 
                   <p className="text-[15px] sm:text-[16px] lg:text-[17px] text-[#6F6261] font-sans leading-relaxed font-normal max-w-xl mx-auto">
-                    Rias is the primary decision maker and principal financial backbone of Nine to Nine Hub. Beyond providing visionary financial backing, he shapes the company’s long-term business vision, operational strategy, and future expansion plans. His strategic leadership and decisive direction ensure sustained growth, digital innovation, and long-term success for our clients across the GCC.
+                    Rias is the primary decision maker and principal financial backbone of Nine To Nine Hub. Beyond providing visionary financial backing, he shapes the company’s long-term business vision, operational strategy, and future expansion plans. His strategic leadership and decisive direction ensure sustained growth, digital innovation, and long-term success for our clients across the GCC.
                   </p>
                 </div>
               </div>
@@ -109,7 +109,7 @@ export default function OrgChartSection() {
                   </p>
 
                   <p className="text-[15px] sm:text-[16px] lg:text-[17px] text-[#6F6261] font-sans leading-relaxed font-normal max-w-xl mx-auto">
-                    As the Operations Director of Nine to Nine Hub, Khishore leads daily operations, client relationships, and execution teams. His hands-on leadership ensures high-quality delivery, strong partnerships, and business growth across Dubai and the GCC.
+                    As the Operations Director of Nine To Nine Hub, Khishore leads daily operations, client relationships, and execution teams. His hands-on leadership ensures high-quality delivery, strong partnerships, and business growth across Dubai and the GCC.
                   </p>
                 </div>
               </div>
