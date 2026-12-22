@@ -81,11 +81,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const blogPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  const seenBlogSlugs = new Set<string>();
+  const blogPages: MetadataRoute.Sitemap = getAllPosts()
+    .filter((post) => {
+      if (seenBlogSlugs.has(post.slug)) return false;
+      seenBlogSlugs.add(post.slug);
+      return true;
+    })
+    .map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
 
   const jobPages: MetadataRoute.Sitemap = getAllJobs().map((job) => ({
     url: `${baseUrl}/career/${job.slug}`,
